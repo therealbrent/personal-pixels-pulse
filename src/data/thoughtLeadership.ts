@@ -264,7 +264,7 @@ export const thoughtLeadershipData: ThoughtLeadershipItem[] = [
   },
   {
     id: "power-of-brand-2025",
-    archiveTopic: "Go-to-Market",
+    archiveTopic: "User Experience",
     type: "panel",
     title: "The Power of Brand",
     date: "2025-09-19",
@@ -332,7 +332,7 @@ export const thoughtLeadershipData: ThoughtLeadershipItem[] = [
   // ==========================================
   {
     id: "the-drum-judge-of-the-day-2026",
-    archiveTopic: "Enterprise AI",
+    archiveTopic: "Go-to-Market",
     type: "interview",
     title: "AI shouldn’t erase productive friction",
     date: "2026-10-16",
