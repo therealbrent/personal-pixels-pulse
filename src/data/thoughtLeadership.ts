@@ -73,7 +73,7 @@ export const thoughtLeadershipData: ThoughtLeadershipItem[] = [
     type: "presentation",
     title: "Ingredients, Instructions, Equipment: Defining Gen AI Use Cases That Are Ready To Build",
     date: "2026-08-13",
-    venue: "Adobe",
+    venue: "Adobe (Virtual)",
     url: "https://experienceleague.adobe.com/en/on-demand-events/gen-ai-use-cases-ready-to-build",
     imageUrl: adobeSkillExchangeImage.url,
     ctaLabel: "Watch Video",
