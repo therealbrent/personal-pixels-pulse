@@ -1,9 +1,9 @@
 import { useState, useEffect } from 'react';
-import { getThoughtLeadershipByType, getThoughtLeadershipByTopic, type ContentType } from '@/data/thoughtLeadership';
+import { ARCHIVE_TOPICS, getThoughtLeadershipByArchiveTopic, getThoughtLeadershipByTopic, type ArchiveTopicFilter } from '@/data/thoughtLeadership';
 import ThoughtLeadershipCard from './ThoughtLeadershipCard';
 import ThoughtLeadershipFilters from './ThoughtLeadershipFilters';
 
-type FilterType = ContentType | 'all';
+type FilterType = ArchiveTopicFilter;
 
 interface ThoughtLeadershipFeedProps {
   topicFilter?: string;
@@ -12,12 +12,12 @@ interface ThoughtLeadershipFeedProps {
 export default function ThoughtLeadershipFeed({ topicFilter }: ThoughtLeadershipFeedProps) {
   const [activeFilter, setActiveFilter] = useState<FilterType>('all');
 
-  // Get items based on topic or type filter
-  let items = topicFilter 
+  // Preserve detailed topic links while using curated topics for archive controls.
+  const items = topicFilter
     ? getThoughtLeadershipByTopic(topicFilter)
-    : getThoughtLeadershipByType(activeFilter);
+    : getThoughtLeadershipByArchiveTopic(activeFilter);
   
-  // Reset type filter when topic filter is applied
+  // Reset the selected topic when a topic link is applied.
   useEffect(() => {
     if (topicFilter) {
       setActiveFilter('all');
@@ -26,12 +26,7 @@ export default function ThoughtLeadershipFeed({ topicFilter }: ThoughtLeadership
 
   const filterOptions: { value: FilterType; label: string }[] = [
     { value: 'all', label: 'All' },
-    { value: 'presentation', label: 'Presentations' },
-    { value: 'panel', label: 'Panels' },
-    { value: 'interview', label: 'Interviews' },
-    { value: 'podcast', label: 'Podcasts' },
-    { value: 'article', label: 'Media Features' },
-    { value: 'writing', label: 'Writing' },
+    ...ARCHIVE_TOPICS.map((topic) => ({ value: topic, label: topic })),
   ];
 
   return (
@@ -57,7 +52,7 @@ export default function ThoughtLeadershipFeed({ topicFilter }: ThoughtLeadership
             {/* Divider with label */}
             <div className="flex items-center gap-4 mb-4">
               <div className="h-1 bg-foreground flex-1"></div>
-              <h3 className="text-sm font-black uppercase tracking-widest text-foreground px-2">Filter by Type</h3>
+              <h3 className="text-sm font-black uppercase tracking-widest text-foreground px-2">Filter by Topic</h3>
               <div className="h-1 bg-foreground flex-1"></div>
             </div>
             <ThoughtLeadershipFilters
@@ -75,7 +70,7 @@ export default function ThoughtLeadershipFeed({ topicFilter }: ThoughtLeadership
             className="grid md:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4 items-start"
             role="region"
             aria-live="polite"
-            aria-label={`Showing ${items.length} ${activeFilter === 'all' ? '' : activeFilter} items`}
+            aria-label={`Showing ${items.length} ${topicFilter || (activeFilter === 'all' ? 'archive' : activeFilter)} items`}
           >
             {items.map((item, index) => (
               <ThoughtLeadershipCard key={item.id} item={item} index={index} />

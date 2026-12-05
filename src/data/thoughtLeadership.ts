@@ -19,6 +19,10 @@ import theDrumJudgeImage from '../assets/The_Drum_Judge_of_the_Day_2026_-_Brent_
 
 export type ContentType = "presentation" | "podcast" | "panel" | "interview" | "article" | "writing";
 
+export const ARCHIVE_TOPICS = ["Enterprise AI", "User Experience", "Go-to-Market"] as const;
+export type ArchiveTopic = (typeof ARCHIVE_TOPICS)[number];
+export type ArchiveTopicFilter = ArchiveTopic | "all";
+
 export interface ThoughtLeadershipItem {
   id: string; // Unique identifier (lowercase, hyphenated)
   type: ContentType;
@@ -39,7 +43,8 @@ export interface ThoughtLeadershipItem {
   hideComingSoon?: boolean; // Suppress "Coming Soon" tag for future-dated items
 
   // Metadata
-  topics?: string[]; // ["AI", "Marketing", "UX"] - for future filtering
+  archiveTopic?: ArchiveTopic; // Primary topic; omitted only while awaiting editorial classification
+  topics?: string[]; // Detailed tags retained for search and existing topic links
   featured?: boolean; // Set true for 2-3 most important items
   ghostWritten?: boolean; // Set true for ghost-written content
 }
@@ -50,6 +55,7 @@ export const thoughtLeadershipData: ThoughtLeadershipItem[] = [
   // ==========================================
   {
     id: "adobe-skill-exchange-2026",
+    archiveTopic: "Enterprise AI",
     type: "presentation",
     title: "Ingredients, Instructions, Equipment: Defining Gen AI Use Cases That Are Ready To Build",
     date: "2026-08-13",
@@ -61,6 +67,7 @@ export const thoughtLeadershipData: ThoughtLeadershipItem[] = [
   },
   {
     id: "b2b-forum-boston-2026",
+    archiveTopic: "Enterprise AI",
     type: "presentation",
     title: "From Experiments to Infrastructure: How Qualcomm Technologies Built an AI-Powered Marketing Org",
     date: "2026-11-01",
@@ -79,6 +86,7 @@ export const thoughtLeadershipData: ThoughtLeadershipItem[] = [
   },
   {
     id: "convey-ux-podcast-2020",
+    archiveTopic: "User Experience",
     type: "podcast",
     title: "Balancing Quantitative and Qualitative Perspectives in UX Strategy",
     date: "2020-03-03",
@@ -89,6 +97,7 @@ export const thoughtLeadershipData: ThoughtLeadershipItem[] = [
   },
   {
     id: "ana-abm-2025",
+    archiveTopic: "Go-to-Market",
     type: "presentation",
     title: "Future-Proofing Your ABM Strategy",
     date: "2025-12-10",
@@ -98,6 +107,7 @@ export const thoughtLeadershipData: ThoughtLeadershipItem[] = [
   },
   {
     id: "ana-2025",
+    archiveTopic: "Enterprise AI",
     type: "presentation",
     title: "Next-Generation Marketing: How AI is Used at Qualcomm Technologies",
     date: "2025-09-11",
@@ -107,6 +117,7 @@ export const thoughtLeadershipData: ThoughtLeadershipItem[] = [
   },
   {
     id: "ai-champions-playbook-2025",
+    archiveTopic: "Enterprise AI",
     type: "presentation",
     title: "The AI Champion's Playbook",
     date: "2025-11-04",
@@ -117,6 +128,7 @@ export const thoughtLeadershipData: ThoughtLeadershipItem[] = [
   },
   {
     id: "sdxd-enterprise-ai-2025",
+    archiveTopic: "Enterprise AI",
     type: "presentation",
     title: "On Enterprise Generative AI Adoption",
     date: "2025-05-21",
@@ -126,6 +138,7 @@ export const thoughtLeadershipData: ThoughtLeadershipItem[] = [
   },
   {
     id: "webit-2025",
+    archiveTopic: "Enterprise AI",
     type: "presentation",
     title: "Beyond buzzwords: Real AI, real marketing, real results",
     date: "2025-06-26",
@@ -136,6 +149,7 @@ export const thoughtLeadershipData: ThoughtLeadershipItem[] = [
   },
   {
     id: "happier-humans-2025",
+    archiveTopic: "Enterprise AI",
     type: "presentation",
     title: "Happier Humans, Better Business",
     date: "2025-06-01",
@@ -147,6 +161,7 @@ export const thoughtLeadershipData: ThoughtLeadershipItem[] = [
   },
   {
     id: "five-tips-ai-marketing-2025",
+    archiveTopic: "Enterprise AI",
     type: "presentation",
     title: "Five Tips to Avoid Generative AI Buyer's Remorse",
     date: "2025-04-23",
@@ -157,6 +172,7 @@ export const thoughtLeadershipData: ThoughtLeadershipItem[] = [
   },
   {
     id: "use-science-copy-2020",
+    archiveTopic: "User Experience",
     type: "presentation",
     title: "Use Science to Write Better Copy",
     date: "2020-01-01", // TODO: Provide more specific date if available
@@ -167,6 +183,7 @@ export const thoughtLeadershipData: ThoughtLeadershipItem[] = [
   },
   {
     id: "ux-flywheel-2020",
+    archiveTopic: "User Experience",
     type: "presentation",
     title: "The UX Flywheel",
     date: "2020-01-01", // TODO: Provide more specific date if available
@@ -182,6 +199,7 @@ export const thoughtLeadershipData: ThoughtLeadershipItem[] = [
   },
   {
     id: "frameworks-free-tools-2020",
+    archiveTopic: "User Experience",
     type: "presentation",
     title: "Frameworks and Free Tools to Improve Your UX Writing",
     date: "2020-01-01", // TODO: Provide more specific date if available
@@ -198,6 +216,7 @@ export const thoughtLeadershipData: ThoughtLeadershipItem[] = [
   // ==========================================
   {
     id: "design-at-large-spring-2026",
+    archiveTopic: "Enterprise AI",
     type: "panel",
     title: "Designing AI: Shaping Human-Centered Futures",
     date: "2026-04-26",
@@ -210,6 +229,7 @@ export const thoughtLeadershipData: ThoughtLeadershipItem[] = [
   },
   {
     id: "ai-create-2025",
+    archiveTopic: "Enterprise AI",
     type: "panel",
     title: "How AI is Shaping Creative Futures",
     date: "2025-09-07",
@@ -220,6 +240,7 @@ export const thoughtLeadershipData: ThoughtLeadershipItem[] = [
   },
   {
     id: "ipsos-cannes-2026",
+    archiveTopic: "Enterprise AI",
     type: "panel",
     title: "Moving Beyond the AI Hype",
     date: "2026-06-01",
@@ -231,6 +252,7 @@ export const thoughtLeadershipData: ThoughtLeadershipItem[] = [
   },
   {
     id: "6sense-breakthrough-2025",
+    archiveTopic: "Go-to-Market",
     type: "panel",
     title: "Tangy Twists and Pipeline Wins: Expert Insights with a Sour Kick",
     date: "2025-11-12",
@@ -241,6 +263,7 @@ export const thoughtLeadershipData: ThoughtLeadershipItem[] = [
   },
   {
     id: "power-of-brand-2025",
+    archiveTopic: "Go-to-Market",
     type: "panel",
     title: "The Power of Brand",
     date: "2025-09-19",
@@ -251,6 +274,7 @@ export const thoughtLeadershipData: ThoughtLeadershipItem[] = [
   },
   {
     id: "uci-design-ethics-2022",
+    archiveTopic: "User Experience",
     type: "panel",
     title: "UC Irvine presents Exploring Design & Ethics",
     date: "2022-01-01", // TODO: Provide more specific date if available
@@ -260,6 +284,7 @@ export const thoughtLeadershipData: ThoughtLeadershipItem[] = [
   },
   {
     id: "dfa-design-ambassadors",
+    archiveTopic: "User Experience",
     type: "panel",
     title: "Design Ambassadors Summit",
     date: "2023-11-11",
@@ -270,6 +295,7 @@ export const thoughtLeadershipData: ThoughtLeadershipItem[] = [
   },
   {
     id: "data-privacy-ai-2020",
+    archiveTopic: "User Experience",
     type: "panel",
     title: "Exploring Data Privacy & Artificial Intelligence in UX",
     date: "2020-01-01", // TODO: Provide more specific date if available
@@ -280,6 +306,7 @@ export const thoughtLeadershipData: ThoughtLeadershipItem[] = [
   },
   {
     id: "strategic-interviews-2019",
+    archiveTopic: "User Experience",
     type: "panel",
     title: "Strategic Interviews: The Hiring Manager's Perspective",
     date: "2019-01-01", // TODO: Provide more specific date if available
@@ -289,6 +316,7 @@ export const thoughtLeadershipData: ThoughtLeadershipItem[] = [
   },
   {
     id: "how-to-get-hired-2015",
+    archiveTopic: "User Experience",
     type: "panel",
     title: "How to Get Hired for a UX Design Role",
     date: "2015-01-01", // TODO: Provide more specific date if available
@@ -303,6 +331,7 @@ export const thoughtLeadershipData: ThoughtLeadershipItem[] = [
   // ==========================================
   {
     id: "the-drum-judge-of-the-day-2026",
+    archiveTopic: "Enterprise AI",
     type: "interview",
     title: "AI shouldn’t erase productive friction",
     date: "2026-10-16",
@@ -313,6 +342,7 @@ export const thoughtLeadershipData: ThoughtLeadershipItem[] = [
   },
   {
     id: "sport-beach-sam-chotiner-2026",
+    archiveTopic: "Enterprise AI",
     type: "interview",
     title: "Brent Summers interviewed by Sam Chotiner",
     date: "2026-06-26",
@@ -324,6 +354,7 @@ export const thoughtLeadershipData: ThoughtLeadershipItem[] = [
   },
   {
     id: "humans-of-ai-brent-summers-2026",
+    archiveTopic: "Enterprise AI",
     type: "podcast",
     title: "From magic to muscle: Qualcomm's Brent Summers on driving enterprise AI transformation",
     date: "2026-07-01",
@@ -336,6 +367,7 @@ export const thoughtLeadershipData: ThoughtLeadershipItem[] = [
   },
   {
     id: "adobe-thinking-with-ai-ep5-2026",
+    archiveTopic: "Enterprise AI",
     type: "podcast",
     title: "From Idea to Adoption: Where AI Gets Real",
     date: "2026-04-26",
@@ -347,6 +379,7 @@ export const thoughtLeadershipData: ThoughtLeadershipItem[] = [
   },
   {
     id: "cio-ai-literacy-2026",
+    archiveTopic: "Enterprise AI",
     type: "article",
     title: "Building AI literacy in the workplace",
     date: "2026-05-01",
@@ -357,6 +390,7 @@ export const thoughtLeadershipData: ThoughtLeadershipItem[] = [
   },
   {
     id: "linkedin-sales-revenue-org-2026",
+    archiveTopic: "Go-to-Market",
     type: "article",
     title: "What's going to separate a revenue organization that wins in the next few years from the ones that don't?",
     date: "2026-07-17",
@@ -367,6 +401,7 @@ export const thoughtLeadershipData: ThoughtLeadershipItem[] = [
   },
   {
     id: "userled-ai-abm-2026",
+    archiveTopic: "Go-to-Market",
     type: "interview",
     title: "Data, Judgment and Direction — What Drives AI and ABM Success at Enterprise Scale",
     date: "2026-04-01",
@@ -378,6 +413,7 @@ export const thoughtLeadershipData: ThoughtLeadershipItem[] = [
   },
   {
     id: "adobe-ai-sample-prompts-2026",
+    archiveTopic: "Enterprise AI",
     type: "writing",
     title: "AI-powered marketing: Sample prompts you can use today",
     date: "2026-04-26",
@@ -388,6 +424,7 @@ export const thoughtLeadershipData: ThoughtLeadershipItem[] = [
   },
   {
     id: "adobe-ai-powered-marketing-2026",
+    archiveTopic: "Enterprise AI",
     type: "writing",
     title: "AI-powered marketing: Practical strategies you can use today",
     date: "2026-04-26",
@@ -398,6 +435,7 @@ export const thoughtLeadershipData: ThoughtLeadershipItem[] = [
   },
   {
     id: "forbes-writer-ai-leaders-forum",
+    archiveTopic: "Enterprise AI",
     type: "article",
     title: "What Writer’s AI Leaders Forum Revealed About Enterprise AI",
     date: "2025-11-08",
@@ -410,6 +448,7 @@ export const thoughtLeadershipData: ThoughtLeadershipItem[] = [
   },
   {
     id: "cionews-qualcomm-ai-playbook",
+    archiveTopic: "Enterprise AI",
     type: "article",
     title: "Why Qualcomm's Playbook For Scaling AI Starts With Intention -- And Ends With A Human",
     date: "2025-10-23",
@@ -422,6 +461,7 @@ export const thoughtLeadershipData: ThoughtLeadershipItem[] = [
   },
   {
     id: "smartsuite-edge-ai-sustainability",
+    archiveTopic: "Enterprise AI",
     type: "article",
     title: "Why the next wave of AI opportunities isn't in the cloud, it's on the edge",
     date: "2025-05-20",
@@ -434,6 +474,7 @@ export const thoughtLeadershipData: ThoughtLeadershipItem[] = [
   },
   {
     id: "cmswire-customer-centric",
+    archiveTopic: "User Experience",
     type: "article",
     title: "Customer-Centric Companies Sweat the Details",
     date: "2016-03-17",
@@ -446,6 +487,7 @@ export const thoughtLeadershipData: ThoughtLeadershipItem[] = [
   },
   {
     id: "aidatapress-cloud-to-device",
+    archiveTopic: "Enterprise AI",
     type: "article",
     title: "From Cloud to Device, Why AI Business Models Are Coming Down to Earth",
     date: "2025-10-23",
@@ -458,6 +500,7 @@ export const thoughtLeadershipData: ThoughtLeadershipItem[] = [
   },
   {
     id: "uxmag-proto-personas",
+    archiveTopic: "User Experience",
     type: "writing",
     title: "Revisiting Proto-Personas for Executive Alignment",
     date: "2014-07-10",
@@ -470,6 +513,7 @@ export const thoughtLeadershipData: ThoughtLeadershipItem[] = [
   },
   {
     id: "olark-predictions",
+    archiveTopic: "Go-to-Market",
     type: "writing",
     title: "3 Predictions for 2016: Technology Meets Customer Experience",
     date: "2016-01-05",
@@ -497,6 +541,7 @@ export const thoughtLeadershipData: ThoughtLeadershipItem[] = [
   },
   {
     id: "onq-unleash-team-potential-2025",
+    archiveTopic: "Enterprise AI",
     type: "writing",
     title: "Unleash your team's potential with enterprise AI software powered by Snapdragon processors",
     date: "2025-01-21",
@@ -531,6 +576,7 @@ export const thoughtLeadershipData: ThoughtLeadershipItem[] = [
   },
   {
     id: "usertesting-ux-investment-2015",
+    archiveTopic: "User Experience",
     type: "writing",
     title: "Is User Experience worth the investment? [INFOGRAPHIC]",
     date: "2015-08-04",
@@ -542,6 +588,7 @@ export const thoughtLeadershipData: ThoughtLeadershipItem[] = [
   },
   {
     id: "blink-evidence-driven-design-2018",
+    archiveTopic: "User Experience",
     type: "writing",
     title: "How Evidence-driven Design Supports Innovation",
     date: "2018-01-02",
@@ -570,6 +617,15 @@ export const getThoughtLeadershipByType = (type: ContentType | "all") => {
   return sorted.filter((item) => item.type === type);
 };
 
+// Filter the archive by its single curated primary topic. Unclassified items remain in All.
+export const filterThoughtLeadershipByArchiveTopic = (
+  items: ThoughtLeadershipItem[],
+  topic: ArchiveTopicFilter,
+) => topic === "all" ? items : items.filter((item) => item.archiveTopic === topic);
+
+export const getThoughtLeadershipByArchiveTopic = (topic: ArchiveTopicFilter) =>
+  filterThoughtLeadershipByArchiveTopic(getSortedThoughtLeadership(), topic);
+
 // Helper function to get featured items
 export const getFeaturedThoughtLeadership = () => {
   return getSortedThoughtLeadership().filter((item) => item.featured);
@@ -583,6 +639,8 @@ export const getThoughtLeadershipByIds = (ids: string[]) => {
 // Helper function to filter by topic
 export const getThoughtLeadershipByTopic = (topic: string) => {
   const sorted = getSortedThoughtLeadership();
+  const archiveTopic = ARCHIVE_TOPICS.find((t) => t.toLowerCase() === topic.toLowerCase());
+  if (archiveTopic) return filterThoughtLeadershipByArchiveTopic(sorted, archiveTopic);
   return sorted.filter((item) => item.topics?.some((t) => t.toLowerCase() === topic.toLowerCase()));
 };
 

@@ -4,131 +4,94 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@/components/ui/select";
-import type { ContentType } from '@/data/thoughtLeadership';
-
-type FilterType = ContentType | 'all';
+} from '@/components/ui/select';
+import { Button } from '@/components/ui/button';
+import { ARCHIVE_TOPICS, type ArchiveTopicFilter } from '@/data/thoughtLeadership';
 
 interface FilterOption {
-  value: FilterType;
+  value: ArchiveTopicFilter;
   label: string;
 }
 
 interface ThoughtLeadershipFiltersProps {
-  activeFilter: FilterType;
-  onFilterChange: (filter: FilterType) => void;
+  activeFilter: ArchiveTopicFilter;
+  onFilterChange: (filter: ArchiveTopicFilter) => void;
   filterOptions: FilterOption[];
 }
 
-// Tab color mappings matching content types
-const getTabClasses = (value: FilterType, isActive: boolean) => {
-  const baseClasses = "px-6 py-3 font-black text-sm border-4 border-foreground transition-all duration-200 shadow-neo-sm focus:ring-4 focus:ring-focus-ring focus:ring-offset-2";
-  
-  if (isActive) {
-    switch (value) {
-      case 'all':
-        return `${baseClasses} bg-foreground text-background translate-x-[2px] translate-y-[2px] shadow-none`;
-      case 'article':
-        return `${baseClasses} bg-primary text-primary-foreground translate-x-[2px] translate-y-[2px] shadow-none`;
-      case 'presentation':
-        return `${baseClasses} bg-cobalt text-white translate-x-[2px] translate-y-[2px] shadow-none`;
-      case 'panel':
-        return `${baseClasses} bg-accent text-white translate-x-[2px] translate-y-[2px] shadow-none`;
-      case 'podcast':
-        return `${baseClasses} bg-oxblood text-white translate-x-[2px] translate-y-[2px] shadow-none`;
-      case 'interview':
-        return `${baseClasses} bg-foreground text-background translate-x-[2px] translate-y-[2px] shadow-none`;
-      case 'writing':
-        return `${baseClasses} bg-oxblood text-white translate-x-[2px] translate-y-[2px] shadow-none`;
-    }
-  } else {
-    switch (value) {
-      case 'all':
-        return `${baseClasses} bg-background text-foreground hover:bg-foreground hover:text-background hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-none`;
-      case 'article':
-        return `${baseClasses} bg-background text-foreground hover:bg-primary hover:text-primary-foreground hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-none`;
-      case 'presentation':
-        return `${baseClasses} bg-background text-foreground hover:bg-cobalt hover:text-white hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-none`;
-      case 'panel':
-        return `${baseClasses} bg-background text-foreground hover:bg-accent hover:text-white hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-none`;
-      case 'podcast':
-        return `${baseClasses} bg-background text-foreground hover:bg-oxblood hover:text-white hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-none`;
-      case 'interview':
-        return `${baseClasses} bg-background text-foreground hover:bg-foreground hover:text-background hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-none`;
-      case 'writing':
-        return `${baseClasses} bg-background text-foreground hover:bg-oxblood hover:text-white hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-none`;
-    }
-  }
-};
-
-// Dropdown item color mappings for mobile
-const getDropdownItemClasses = (value: FilterType) => {
-  const baseClasses = "font-bold cursor-pointer py-3 border-b-2 border-foreground/10 last:border-0";
-  
-  switch (value) {
-    case 'all':
-      return `${baseClasses} data-[state=checked]:bg-foreground data-[state=checked]:text-background data-[highlighted]:bg-foreground data-[highlighted]:text-background`;
-    case 'article':
-      return `${baseClasses} data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground data-[highlighted]:bg-primary data-[highlighted]:text-primary-foreground`;
-    case 'presentation':
-      return `${baseClasses} data-[state=checked]:bg-cobalt data-[state=checked]:text-white data-[highlighted]:bg-cobalt data-[highlighted]:text-white`;
-    case 'panel':
-      return `${baseClasses} data-[state=checked]:bg-accent data-[state=checked]:text-white data-[highlighted]:bg-accent data-[highlighted]:text-white`;
-    case 'podcast':
-      return `${baseClasses} data-[state=checked]:bg-oxblood data-[state=checked]:text-white data-[highlighted]:bg-oxblood data-[highlighted]:text-white`;
-    case 'interview':
-      return `${baseClasses} data-[state=checked]:bg-foreground data-[state=checked]:text-background data-[highlighted]:bg-foreground data-[highlighted]:text-background`;
-    case 'writing':
-      return `${baseClasses} data-[state=checked]:bg-oxblood data-[state=checked]:text-white data-[highlighted]:bg-oxblood data-[highlighted]:text-white`;
-    default:
-      return baseClasses;
-  }
+const tabColors: Record<ArchiveTopicFilter, { active: string; hover: string; dropdown: string }> = {
+  all: {
+    active: 'bg-foreground text-background',
+    hover: 'hover:bg-foreground hover:text-background',
+    dropdown: 'data-[state=checked]:bg-foreground data-[state=checked]:text-background data-[highlighted]:bg-foreground data-[highlighted]:text-background',
+  },
+  'Enterprise AI': {
+    active: 'bg-cobalt text-cobalt-foreground',
+    hover: 'hover:bg-cobalt hover:text-cobalt-foreground',
+    dropdown: 'data-[state=checked]:bg-cobalt data-[state=checked]:text-cobalt-foreground data-[highlighted]:bg-cobalt data-[highlighted]:text-cobalt-foreground',
+  },
+  'User Experience': {
+    active: 'bg-primary text-primary-foreground',
+    hover: 'hover:bg-primary hover:text-primary-foreground',
+    dropdown: 'data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground data-[highlighted]:bg-primary data-[highlighted]:text-primary-foreground',
+  },
+  'Go-to-Market': {
+    active: 'bg-oxblood text-oxblood-foreground',
+    hover: 'hover:bg-oxblood hover:text-oxblood-foreground',
+    dropdown: 'data-[state=checked]:bg-oxblood data-[state=checked]:text-oxblood-foreground data-[highlighted]:bg-oxblood data-[highlighted]:text-oxblood-foreground',
+  },
 };
 
 export default function ThoughtLeadershipFilters({
   activeFilter,
   onFilterChange,
-  filterOptions
+  filterOptions,
 }: ThoughtLeadershipFiltersProps) {
   return (
     <>
-      {/* Desktop Tabs */}
-      <nav className="hidden md:flex gap-3 flex-wrap" role="tablist" aria-label="Content type filters">
+      <div className="hidden md:flex gap-3 flex-wrap" role="group" aria-label="Topic filters">
         {filterOptions.map(({ value, label }) => {
           const isActive = activeFilter === value;
-          
           return (
-            <button
+            <Button
               key={value}
+              variant="brutalist-outline"
               onClick={() => onFilterChange(value)}
-              role="tab"
-              aria-selected={isActive}
+              aria-pressed={isActive}
               aria-controls="thought-leadership-grid"
-              className={getTabClasses(value, isActive)}
+              className={`h-auto px-6 py-3 font-black text-sm border-4 border-foreground transition-all duration-200 shadow-neo-sm focus:ring-4 focus:ring-focus-ring focus:ring-offset-2 ${
+                isActive
+                  ? `${tabColors[value].active} ${tabColors[value].hover} translate-x-[2px] translate-y-[2px] shadow-none`
+                  : `bg-background text-foreground ${tabColors[value].hover} hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-none`
+              }`}
             >
               {label}
-            </button>
+            </Button>
           );
         })}
-      </nav>
+      </div>
 
-      {/* Mobile Dropdown */}
       <div className="md:hidden">
-        <label htmlFor="content-filter" className="sr-only">Filter content by type</label>
-        <Select value={activeFilter} onValueChange={(value) => onFilterChange(value as FilterType)}>
-          <SelectTrigger 
-            id="content-filter"
+        <label htmlFor="topic-filter" className="sr-only">Filter content by topic</label>
+        <Select value={activeFilter} onValueChange={(value) => {
+          if (value === 'all' || ARCHIVE_TOPICS.some((topic) => topic === value)) {
+            onFilterChange(value as ArchiveTopicFilter);
+          }
+        }}>
+          <SelectTrigger
+            id="topic-filter"
             className="w-full border-4 border-foreground bg-background text-foreground font-black shadow-neo-sm focus:ring-4 focus:ring-focus-ring"
-            aria-label="Content type filter"
+            aria-label="Topic filter"
+            aria-controls="thought-leadership-grid"
           >
-            <SelectValue placeholder="Filter by type" />
+            <SelectValue placeholder="Filter by topic" />
           </SelectTrigger>
           <SelectContent className="bg-background border-4 border-foreground z-50 shadow-neo-lg">
             {filterOptions.map(({ value, label }) => (
-              <SelectItem 
-                key={value} 
+              <SelectItem
+                key={value}
                 value={value}
-                className={getDropdownItemClasses(value)}
+                className={`font-bold cursor-pointer py-3 border-b-2 border-foreground/10 last:border-0 ${tabColors[value].dropdown}`}
               >
                 {label}
               </SelectItem>
