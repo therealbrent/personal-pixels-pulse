@@ -1,5 +1,5 @@
 import { Icon } from './ui/icon';
-import type { ThoughtLeadershipItem, ContentType } from '@/data/thoughtLeadership';
+import type { ThoughtLeadershipItem, ContentType, ArchiveTopic } from '@/data/thoughtLeadership';
 import { format, isFuture, parseISO } from 'date-fns';
 import { useRef, useState, useEffect } from 'react';
 
@@ -111,6 +111,55 @@ const contentTypeStyles: Record<ContentType, {
   }
 };
 
+// Hover colors follow the item's curated archive topic, matching the filter tabs.
+type HoverStyle = {
+  cardHoverBg: string;
+  hoverText: string;
+  hoverBorder: string;
+  glowColor: string;
+  iconColor: string;
+  shadowColor: string;
+};
+
+const topicHoverStyles: Record<ArchiveTopic, HoverStyle> = {
+  'Enterprise AI': {
+    cardHoverBg: 'hover:bg-cobalt',
+    hoverText: 'group-hover:!text-cobalt-foreground',
+    hoverBorder: 'group-hover:!border-cobalt',
+    glowColor: 'bg-cobalt',
+    iconColor: 'text-cobalt',
+    shadowColor: 'group-hover:shadow-[4px_4px_0px_0px_hsl(var(--cobalt))]',
+  },
+  'User Experience': {
+    cardHoverBg: 'hover:bg-primary',
+    hoverText: 'group-hover:!text-primary-foreground',
+    hoverBorder: 'group-hover:!border-primary',
+    glowColor: 'bg-primary',
+    iconColor: 'text-primary',
+    shadowColor: 'group-hover:shadow-[4px_4px_0px_0px_hsl(var(--primary))]',
+  },
+  'Go-to-Market': {
+    cardHoverBg: 'hover:bg-oxblood',
+    hoverText: 'group-hover:!text-oxblood-foreground',
+    hoverBorder: 'group-hover:!border-oxblood',
+    glowColor: 'bg-oxblood',
+    iconColor: 'text-oxblood',
+    shadowColor: 'group-hover:shadow-[4px_4px_0px_0px_hsl(var(--oxblood))]',
+  },
+  Inclusion: {
+    cardHoverBg: 'hover:bg-accent',
+    hoverText: 'group-hover:!text-accent-foreground',
+    hoverBorder: 'group-hover:!border-accent',
+    glowColor: 'bg-accent',
+    iconColor: 'text-accent',
+    shadowColor: 'group-hover:shadow-[4px_4px_0px_0px_hsl(var(--accent))]',
+  },
+};
+
+// Items without a curated topic yet keep their content-type hover colors.
+const getHoverStyles = (item: ThoughtLeadershipItem): HoverStyle =>
+  item.archiveTopic ? topicHoverStyles[item.archiveTopic] : contentTypeStyles[item.type];
+
 // Coming Soon tag component with viewport animation
 const ComingSoonTag = () => {
   const tagRef = useRef<HTMLSpanElement>(null);
@@ -152,6 +201,7 @@ const ComingSoonTag = () => {
 
 export default function ThoughtLeadershipCard({ item, index, featured = false, hideDate = false }: ThoughtLeadershipCardProps) {
   const styles = contentTypeStyles[item.type];
+  const hover = getHoverStyles(item);
   const hasVideo = !!item.videoUrl;
   const hasUrl = !!item.url;
   const isClickable = hasVideo || hasUrl;
@@ -175,10 +225,10 @@ export default function ThoughtLeadershipCard({ item, index, featured = false, h
   if (item.type === 'article' || item.type === 'writing' || item.type === 'interview') {
     const articleClasses = featured
       ? `${styles.featuredBg} ${styles.featuredHoverShadow} hover:-translate-y-1`
-      : `bg-background ${styles.cardHoverBg} hover:translate-x-[4px] hover:translate-y-[4px] ${styles.shadowColor}`;
+      : `bg-background ${hover.cardHoverBg} hover:translate-x-[4px] hover:translate-y-[4px] ${hover.shadowColor}`;
     
     const textColorClass = featured ? styles.featuredText : 'text-foreground';
-    const hoverTextClass = featured ? '' : styles.hoverText;
+    const hoverTextClass = featured ? '' : hover.hoverText;
     const hasImage = !!item.imageUrl;
     
     return (
@@ -250,7 +300,7 @@ export default function ThoughtLeadershipCard({ item, index, featured = false, h
             <div className={`inline-flex items-center gap-1.5 px-2 py-0.5 text-[9px] sm:text-[10px] font-black uppercase tracking-wider mb-3 transition-colors ${
               featured 
                 ? 'bg-foreground/20 text-current' 
-                : 'bg-foreground/10 text-foreground/70 group-hover:bg-white/20 group-hover:text-white/90'
+                : `bg-foreground/10 text-foreground/70 group-hover:bg-white/20 ${hover.hoverText}`
             }`}>
               <Icon name="edit" size={10} aria-hidden="true" />
               <span>Ghost-written</span>
@@ -276,10 +326,10 @@ export default function ThoughtLeadershipCard({ item, index, featured = false, h
   
   const compactClasses = featured
     ? `${styles.featuredBg} ${styles.featuredHoverShadow} hover:-translate-y-1`
-    : `bg-background ${styles.cardHoverBg} hover:translate-x-[4px] hover:translate-y-[4px] ${styles.shadowColor}`;
+    : `bg-background ${hover.cardHoverBg} hover:translate-x-[4px] hover:translate-y-[4px] ${hover.shadowColor}`;
   
   const textColorClass = featured ? styles.featuredText : 'text-foreground';
-  const hoverTextClass = featured ? '' : 'group-hover:text-white';
+  const hoverTextClass = featured ? '' : hover.hoverText;
   
   return (
     <article
