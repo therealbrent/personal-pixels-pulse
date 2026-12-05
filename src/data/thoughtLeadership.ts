@@ -58,7 +58,7 @@ export const thoughtLeadershipData: ThoughtLeadershipItem[] = [
     id: "digital-design-day-qualcomm-2026",
     archiveTopic: "User Experience",
     type: "presentation",
-    title: "Digital Design Day presented by Qualcomm and UC San Diego Design Lab",
+    title: "Digital Design Day",
     date: "2026-09-18",
     venue: "Qualcomm (San Diego)",
     description: "Host",
