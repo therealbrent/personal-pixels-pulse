@@ -411,14 +411,14 @@ export default function ThoughtLeadershipCard({ item, index, featured = false, h
           </div>
         )}
 
-        {/* Moderator badge */}
-        {item.description === "Moderator" && (
+        {/* Role badge */}
+        {(item.description === "Moderator" || item.description === "Host") && (
           <div className={`inline-flex items-center px-2 py-0.5 sm:px-2.5 sm:py-1 text-[9px] sm:text-[10px] font-black uppercase tracking-wider mb-2 sm:mb-3 transition-colors ${
             featured 
               ? 'bg-foreground text-background' 
               : 'bg-foreground text-background group-hover:bg-white group-hover:text-foreground'
           }`}>
-            <span>Moderator</span>
+            <span>{item.description}</span>
           </div>
         )}
 

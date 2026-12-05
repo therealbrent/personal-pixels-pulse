@@ -16,6 +16,7 @@ import adobeSkillExchangeImage from '../assets/Adobe_Skill_Exchange_2025.png.ass
 import linkedInForSalesImage from '../assets/LinkedIn_for_Sales_Brent_Summers_v2.png.asset.json';
 import ipsosCannesImage from '../assets/Ipsos_at_Cannes_2026.png.asset.json';
 import theDrumJudgeImage from '../assets/The_Drum_Judge_of_the_Day_2026_-_Brent_Summers.avif.asset.json';
+import digitalDesignDayImage from '../assets/digital_design_day.jpeg.asset.json';
 
 export type ContentType = "presentation" | "podcast" | "panel" | "interview" | "article" | "writing";
 
@@ -53,6 +54,19 @@ export const thoughtLeadershipData: ThoughtLeadershipItem[] = [
   // ==========================================
   // PRESENTATIONS
   // ==========================================
+  {
+    id: "digital-design-day-qualcomm-2026",
+    archiveTopic: "User Experience",
+    type: "presentation",
+    title: "Digital Design Day presented by Qualcomm and UC San Diego Design Lab",
+    date: "2026-09-18",
+    venue: "Qualcomm (San Diego)",
+    description: "Host",
+    url: "https://sddesignweek.org/programs/digital-design-day-at-qualcomm/",
+    imageUrl: digitalDesignDayImage.url,
+    ctaLabel: "View Program",
+    topics: ["Design", "UX", "Design Week"],
+  },
   {
     id: "adobe-skill-exchange-2026",
     archiveTopic: "Enterprise AI",
