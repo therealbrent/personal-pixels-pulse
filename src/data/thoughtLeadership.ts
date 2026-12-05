@@ -19,7 +19,7 @@ import theDrumJudgeImage from '../assets/The_Drum_Judge_of_the_Day_2026_-_Brent_
 
 export type ContentType = "presentation" | "podcast" | "panel" | "interview" | "article" | "writing";
 
-export const ARCHIVE_TOPICS = ["Enterprise AI", "User Experience", "Go-to-Market"] as const;
+export const ARCHIVE_TOPICS = ["Enterprise AI", "User Experience", "Go-to-Market", "Inclusion"] as const;
 export type ArchiveTopic = (typeof ARCHIVE_TOPICS)[number];
 export type ArchiveTopicFilter = ArchiveTopic | "all";
 
@@ -77,6 +77,7 @@ export const thoughtLeadershipData: ThoughtLeadershipItem[] = [
   },
   {
     id: "out-equal",
+    archiveTopic: "Inclusion",
     type: "presentation",
     title: "Interrupting Microaggressions with Workplace Intervention",
     date: "2022-11-01", // TODO: Provide more specific date if available
@@ -530,6 +531,7 @@ export const thoughtLeadershipData: ThoughtLeadershipItem[] = [
   // ==========================================
   {
     id: "onq-reduce-it-costs-2025",
+    archiveTopic: "Enterprise AI",
     type: "writing",
     title: "Reduce IT costs and extend device lifespan with Snapdragon and Windows 11",
     date: "2025-04-10",
@@ -553,6 +555,7 @@ export const thoughtLeadershipData: ThoughtLeadershipItem[] = [
   },
   {
     id: "onq-snapdragon-x-series-2025",
+    archiveTopic: "Enterprise AI",
     type: "writing",
     title: "Snapdragon X Series: A new era for enterprise efficiency",
     date: "2025-01-02",
@@ -564,6 +567,7 @@ export const thoughtLeadershipData: ThoughtLeadershipItem[] = [
   },
   {
     id: "onq-green-difference-2023",
+    archiveTopic: "Enterprise AI",
     type: "writing",
     title: "For PCs, one little part can make a green difference",
     date: "2023-05-18",

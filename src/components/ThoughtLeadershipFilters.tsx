@@ -40,6 +40,11 @@ const tabColors: Record<ArchiveTopicFilter, { active: string; hover: string; dro
     hover: 'hover:bg-oxblood hover:text-oxblood-foreground',
     dropdown: 'data-[state=checked]:bg-oxblood data-[state=checked]:text-oxblood-foreground data-[highlighted]:bg-oxblood data-[highlighted]:text-oxblood-foreground',
   },
+  Inclusion: {
+    active: 'bg-accent text-accent-foreground',
+    hover: 'hover:bg-accent hover:text-accent-foreground',
+    dropdown: 'data-[state=checked]:bg-accent data-[state=checked]:text-accent-foreground data-[highlighted]:bg-accent data-[highlighted]:text-accent-foreground',
+  },
 };
 
 export default function ThoughtLeadershipFilters({

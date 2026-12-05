@@ -6,5 +6,5 @@
 # Archive topic filters
 - [x] Replace content-type controls with All, Enterprise AI, User Experience, and Go-to-Market.
 - [x] Assign a primary topic to confidently classified items without changing existing content.
-- [ ] Classify four ambiguous items — awaiting user answers (workplace inclusion and three ONQ device articles).
+- [x] Classify the four ambiguous items — Inclusion for the workplace intervention talk, Enterprise AI for the three ONQ device articles.
 - [x] Verify topic filtering on desktop/mobile and run regression tests.
