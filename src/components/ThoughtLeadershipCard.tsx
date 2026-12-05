@@ -10,13 +10,13 @@ interface ThoughtLeadershipCardProps {
   hideDate?: boolean;
 }
 
-// Format date as MMM YY (e.g., "NOV 25")
+// Format date as MMM YYYY (e.g., "NOV 2025")
 const formatDate = (dateString: string) => {
   try {
     // Parse as local date to avoid UTC timezone shifts (e.g., "2026-11-01" → Oct 31 in negative TZs)
     const [year, month, day] = dateString.split('-').map(Number);
     const date = new Date(year, (month || 1) - 1, day || 1);
-    return format(date, 'MMM yy').toUpperCase();
+    return format(date, 'MMM yyyy').toUpperCase();
   } catch {
     return '';
   }
