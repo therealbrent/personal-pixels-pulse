@@ -13,7 +13,7 @@ export default function SiteLayout() {
   const openMenu = () => { playOpen(); setIsOpen(true); };
   useKeyboardShortcut('k', openMenu, { ctrl: true, meta: true });
   return (
-    <div className="flex min-h-screen w-full flex-col bg-background">
+    <div className="flex min-h-screen w-full flex-col bg-background pb-[calc(3rem+env(safe-area-inset-bottom))] sm:pb-0">
       <Header />
       <main id="main-content" tabIndex={-1} className="min-w-0 flex-1 overflow-x-clip"><Outlet /></main>
       <Footer />

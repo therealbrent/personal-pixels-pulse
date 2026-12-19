@@ -19,6 +19,7 @@ import MediaPage from "./components/MediaPage";
 import VibesPage from "./components/VibesPage";
 import HomeV2Page from "./components/HomeV2Page";
 import HomeOrnament from "./components/HomeOrnament";
+import HomePressBar from "./components/HomePressBar";
 import V2HomePage from "./components/v2/V2HomePage";
 import V2WorkPage from "./components/v2/V2WorkPage";
 import V2IdeasPage from "./components/v2/V2IdeasPage";
@@ -70,7 +71,7 @@ function HomePage() {
       <section id="home" aria-labelledby="home-heading" className="relative overflow-hidden bg-primary text-primary-foreground border-b-4 border-foreground">
         <div aria-hidden="true" className="absolute -right-12 top-16 h-44 w-44 rotate-12 border-[12px] border-foreground/10 hidden md:block" />
         <div className="max-w-6xl mx-auto px-5 md:px-8 pt-16 pb-12 md:pt-24 md:pb-16 relative">
-          <p className="text-xs md:text-sm font-black uppercase tracking-[0.2em] mb-8">Enterprise AI Transformation 🔹 GTM Strategy</p>
+          <p className="eyebrow mb-8 md:text-sm">Enterprise AI Transformation 🔹<br className="sm:hidden" /> GTM Strategy</p>
           <h1 id="home-heading" className="max-w-5xl text-[clamp(2.6rem,6.4vw,5.8rem)] font-black tracking-tighter leading-[1.05]">
             I lead the <span className="relative inline-block"><span aria-hidden="true" className="absolute inset-x-0 bottom-1 h-[0.28em] bg-background -rotate-1" /><span className="relative">human side</span></span><br className="hidden md:block" /> of AI transformation.
           </h1>
@@ -96,21 +97,7 @@ function HomePage() {
       </section>
 
       {/* As Seen In Press Bar */}
-      <section aria-label="Featured press mentions" className="bg-foreground py-6 border-b-4 border-foreground">
-        <div className="container mx-auto px-4">
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-8 md:gap-12">
-            <span className="text-xs font-black uppercase tracking-widest text-background/60">As Seen In</span>
-            <ul className="flex flex-wrap items-center justify-center max-w-[17rem] sm:max-w-none gap-x-6 gap-y-4 sm:gap-x-8 md:gap-x-10">
-              {["Forbes", "UX Magazine", "CIO News", "Adobe", "The Drum"].map((publication, index) => (
-                <li key={publication} className="relative text-2xl sm:text-3xl md:text-4xl font-black text-background tracking-tight hover:text-accent transition-colors whitespace-nowrap">
-                  {index > 0 && <span aria-hidden="true" className="absolute top-1/2 -left-3 sm:-left-4 md:-left-5 -translate-x-1/2 -translate-y-1/2 text-xs leading-none tracking-normal">🔹</span>}
-                  {publication}
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </section>
+      <HomePressBar />
 
       {/* Work Section */}
       <div>
@@ -118,7 +105,7 @@ function HomePage() {
           <div className="max-w-6xl mx-auto px-5 md:px-8">
             <div className="flex flex-wrap justify-between items-end gap-5 mb-10">
               <div>
-                <p className="text-xs font-black tracking-[0.2em] uppercase mb-3">The work, in public</p>
+                <p className="eyebrow mb-3">The work, in public</p>
                 <h2 id="proof-heading" className="text-3xl md:text-5xl font-black tracking-tight">Three ways to see it in action.</h2>
               </div>
               <p className="text-sm text-muted-foreground max-w-xs">A rollout. A framework. A point of view.<br />Public stories you can explore and share.</p>
@@ -126,7 +113,7 @@ function HomePage() {
             <div className="grid md:grid-cols-3 gap-6">
               <article className="border-4 border-foreground bg-card flex flex-col shadow-neo-sm">
                 <div className="bg-foreground text-background p-6 min-h-40 flex flex-col justify-between">
-                  <p className="text-xs font-black tracking-widest uppercase text-primary">01 / Enterprise AI</p>
+                  <p className="eyebrow text-primary">01 / Enterprise AI</p>
                   <p className="text-6xl font-black tracking-tighter mt-4">8.6× <span className="text-xl">ROI</span></p>
                 </div>
                 <div className="p-6 flex flex-col flex-1">
@@ -137,7 +124,7 @@ function HomePage() {
               </article>
               <article className="border-4 border-foreground bg-card flex flex-col shadow-neo-sm">
                 <div className="bg-primary text-primary-foreground p-6 min-h-40 flex flex-col justify-between">
-                  <p className="text-xs font-black tracking-widest uppercase">02 / Human-centered design</p>
+                  <p className="eyebrow">02 / Human-centered design</p>
                   <div aria-hidden="true" className="flex items-center gap-3 mt-4 text-xl font-black"><span className="border-4 border-foreground rounded-full h-16 w-16 flex items-center justify-center">UX</span><span className="text-4xl">↔</span><span>Growth</span></div>
                 </div>
                 <div className="p-6 flex flex-col flex-1">
@@ -148,7 +135,7 @@ function HomePage() {
               </article>
               <article className="border-4 border-foreground bg-card flex flex-col shadow-neo-sm">
                 <div className="bg-foreground text-background p-6 min-h-40 flex flex-col justify-between">
-                  <p className="text-xs font-black tracking-widest uppercase text-primary">03 / In conversation</p>
+                  <p className="eyebrow text-primary">03 / In conversation</p>
                   <p className="text-4xl font-black tracking-tight mt-4">{drumInterview?.publication}</p>
                 </div>
                 <div className="p-6 flex flex-col flex-1">
@@ -166,7 +153,7 @@ function HomePage() {
         {/* Case Studies Section */}
         <section id="case-studies" tabIndex={-1} aria-label="Selected work case studies" className="py-12 md:py-20 scroll-mt-6 focus:outline-none">
           <div className="mx-auto max-w-6xl px-5 md:px-8">
-            <div className="mb-8 grid gap-6 border-b-4 border-foreground pb-8 md:grid-cols-[1fr_1.2fr] md:items-end">
+            <div className="mb-8 grid gap-6 border-b-2 border-foreground pb-8 md:grid-cols-[1fr_1.2fr] md:items-end">
               <h2 className="text-4xl sm:text-5xl lg:text-6xl font-black leading-none tracking-[-0.05em] text-foreground">CASE STUDIES<span aria-hidden="true" className="text-accent">.</span></h2>
               <p className="text-base text-muted-foreground leading-relaxed">
                 These are a few successful technology projects and my client collaborators. Click in for more details
@@ -178,10 +165,38 @@ function HomePage() {
               </p>
             </div>
 
-            <div className="mb-6 flex justify-end">
+            {/* Lead case study: current enterprise AI work */}
+            <article aria-labelledby="lead-case-heading" className="mb-14 grid border-4 border-foreground bg-card shadow-neo-md md:mb-16 lg:grid-cols-[1.25fr_1fr]">
+              <div className="flex flex-col bg-foreground p-6 text-background sm:p-10">
+                <p className="eyebrow text-primary">Current work / Enterprise AI</p>
+                <h3 id="lead-case-heading" className="mt-5 text-3xl font-black leading-none tracking-[-0.04em] sm:text-5xl">QUALCOMM TECHNOLOGIES</h3>
+                <p className="mt-5 self-start border border-background/60 px-2 py-1 text-[11px] font-bold tracking-wide">WRITER</p>
+                <p className="mt-6 max-w-xl text-lg leading-relaxed">Led the platform discovery, roll out, and scale up of WRITER at Qualcomm Technologies.</p>
+                <p className="mt-4 max-w-xl text-base leading-relaxed text-background/80">I pushed hard to pilot WRITER in 2023, proved the value in weeks, and helped secure its approval as Qualcomm’s first enterprise GenAI platform.</p>
+                <div className="mt-8 flex lg:mt-auto lg:pt-10">
+                  <ExternalLink href="https://writer.com/blog/qualcomm-customer-story/" variant="default" className="min-h-[44px] border-2 border-background bg-accent px-5 py-3 text-sm font-bold text-accent-foreground no-underline hover:bg-background hover:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-background">Read Case Study</ExternalLink>
+                </div>
+              </div>
+              <dl className="grid grid-cols-2 border-t-4 border-foreground bg-primary text-primary-foreground lg:border-l-4 lg:border-t-0">
+                {[
+                  { value: "8.6×", label: "ROI" },
+                  { value: "350+", label: "Active users" },
+                  { value: "85%", label: "Weekly engagement" },
+                  { value: "2,400", label: "Hours saved per month" },
+                ].map(({ value, label }, index) => (
+                  <div key={label} className={`flex flex-col-reverse justify-end gap-2 p-5 sm:p-8 ${index % 2 === 0 ? "border-r-2 border-foreground" : ""} ${index < 2 ? "border-b-2 border-foreground" : ""}`}>
+                    <dt className="text-sm font-bold leading-snug">{label}</dt>
+                    <dd className="text-4xl font-black leading-none tracking-tighter sm:text-6xl lg:text-5xl xl:text-6xl">{value}</dd>
+                  </div>
+                ))}
+              </dl>
+            </article>
+
+            <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
+              <h3 className="eyebrow">Earlier client work</h3>
               <button type="button" aria-label="Case study sound" aria-pressed={caseStudySoundEnabled} onClick={() => setCaseStudySoundEnabled(enabled => !enabled)} className="gap-2 border-2 border-foreground px-3 py-2 text-xs font-bold text-foreground transition-colors hover:bg-primary">
                 {caseStudySoundEnabled ? <Volume2 size={16} aria-hidden="true" /> : <VolumeX size={16} aria-hidden="true" />}
-                Sound {caseStudySoundEnabled ? "on" : "off"}
+                Sound {caseStudySoundEnabled ? "On" : "Off"}
               </button>
             </div>
             {/* Performance-optimized case study cards */}
@@ -310,55 +325,55 @@ function HomePage() {
             </div>
 
             {/* Testimonials */}
-            <div className="mt-16 border-t-4 border-foreground pt-10 md:mt-20">
+            <div className="mt-16 border-t-2 border-foreground pt-10 md:mt-20">
               <div className="mb-8 max-w-3xl">
                 <h3 className="text-2xl sm:text-3xl font-black tracking-tight text-foreground mb-4">KIND WORDS FROM GREAT HUMANS</h3>
                 <p className="text-xl text-muted-foreground">
                   <em>"Let strangers tell your story. It sounds better that way."</em> — ChatGPT
                 </p>
               </div>
-              <div className="grid md:grid-cols-2 gap-5">
-                <div className="flex flex-col border-2 border-foreground bg-card p-6 sm:p-8">
-                  <blockquote className="flex-1 border-l-4 border-primary pl-4 text-base leading-relaxed text-muted-foreground mb-6">
+              <div className="grid gap-x-12 gap-y-10 md:grid-cols-2">
+                <div className="flex flex-col border-t border-foreground/20 pt-6">
+                  <blockquote className="flex-1 border-l-2 border-primary pl-5 text-base leading-relaxed text-muted-foreground mb-5">
                     "Brent brings a great mix of strategy and execution to our company's account. Like most fast-moving
                     start-ups, we juggle needing great content along with 'big picture' thinking. Brent consistently
                     manages the day-to-day while continuing to bring new, fresh ideas to our marketing strategy."
                   </blockquote>
-                  <div className="border-t border-foreground/20 pt-4">
+                  <div className="pl-5">
                     <p className="font-bold text-foreground">Elyse Phillips</p>
                     <p className="text-sm text-muted-foreground">VP of Marketing, Elastic</p>
                   </div>
                 </div>
 
-                <div className="flex flex-col border-2 border-foreground bg-card p-6 sm:p-8">
-                  <blockquote className="flex-1 border-l-4 border-primary pl-4 text-base leading-relaxed text-muted-foreground mb-6">
+                <div className="flex flex-col border-t border-foreground/20 pt-6">
+                  <blockquote className="flex-1 border-l-2 border-primary pl-5 text-base leading-relaxed text-muted-foreground mb-5">
                     "Brent Summers is one of the smartest people I have ever had the pleasure to collaborate with. His
                     attention to detail and care for the end user comes through in everything he does. Brent and his
                     team helped us create a beautiful Web experience that eclipsed the previous site in every facet.
                     From design to conversion, it was a revelation."
                   </blockquote>
-                  <div className="border-t border-foreground/20 pt-4">
+                  <div className="pl-5">
                     <p className="font-bold text-foreground">Michael Weir</p>
                     <p className="text-sm text-muted-foreground">Sr. Director of Marketing, Pivotal</p>
                   </div>
                 </div>
 
-                <div className="flex flex-col border-2 border-foreground bg-card p-6 sm:p-8">
-                  <blockquote className="flex-1 border-l-4 border-primary pl-4 text-base leading-relaxed text-muted-foreground mb-6">
+                <div className="flex flex-col border-t border-foreground/20 pt-6">
+                  <blockquote className="flex-1 border-l-2 border-primary pl-5 text-base leading-relaxed text-muted-foreground mb-5">
                     "Brent is hands down the best manager I've had. He takes the time to understand you as a person so
                     he can advocate for your growth in a way that aligns with company goals. He shares his expertise
                     while being open to new ways of doing things. He's detail and process-orientated but leaves room for
                     creativity. He's an excellent mentor, collaborator, and leader. My confidence as a marketer has
                     grown 10x since he stepped in to lead the team."
                   </blockquote>
-                  <div className="border-t border-foreground/20 pt-4">
+                  <div className="pl-5">
                     <p className="font-bold text-foreground">Taylor Odgers</p>
                     <p className="text-sm text-muted-foreground">Marketing Lead, Metalab</p>
                   </div>
                 </div>
 
-                <div className="flex flex-col border-2 border-foreground bg-card p-6 sm:p-8">
-                  <blockquote className="flex-1 border-l-4 border-primary pl-4 text-base leading-relaxed text-muted-foreground mb-6">
+                <div className="flex flex-col border-t border-foreground/20 pt-6">
+                  <blockquote className="flex-1 border-l-2 border-primary pl-5 text-base leading-relaxed text-muted-foreground mb-5">
                     "I had the immense good fortune to report to Brent on the marketing team at Blink UX. Though we have
                     both moved on to other organizations, I am lucky to continue to call on him for counsel and
                     mentorship. Brent is strategic, ambitious, and smart. He brings a degree of rigor and grit to his
@@ -367,7 +382,7 @@ function HomePage() {
                     I felt empowered to do my most bold and creative work, confident that he had my back in ways big and
                     small. Any team would be lucky to have him."
                   </blockquote>
-                  <div className="border-t border-foreground/20 pt-4">
+                  <div className="pl-5">
                     <p className="font-bold text-foreground">Sara Keats</p>
                     <p className="text-sm text-muted-foreground">Marketing Manager, Blink</p>
                   </div>
@@ -380,7 +395,7 @@ function HomePage() {
         {/* About Section */}
         <section id="about" aria-labelledby="about-heading" className="border-y-2 border-foreground/20 bg-muted/20 py-12 md:py-20">
           <div className="mx-auto max-w-6xl px-5 md:px-8">
-            <div className="mb-8 grid gap-6 border-b-4 border-foreground pb-8 md:grid-cols-[1fr_1.2fr] md:items-end">
+            <div className="mb-8 grid gap-6 border-b-2 border-foreground pb-8 md:grid-cols-[1fr_1.2fr] md:items-end">
               <h2 id="about-heading" className="text-4xl font-black leading-none tracking-[-0.05em] text-foreground sm:text-5xl lg:text-6xl">ABOUT ME</h2>
               <div className="border-l-4 border-primary pl-5">
                 <p className="max-w-md text-xl font-bold leading-snug tracking-tight text-foreground sm:text-2xl">
@@ -390,7 +405,7 @@ function HomePage() {
             </div>
 
             <div className="grid items-start gap-6 lg:grid-cols-[0.7fr_1.6fr] lg:gap-10">
-              <div className="border-2 border-foreground bg-primary p-5 text-primary-foreground shadow-neo-sm sm:border-4 sm:p-6">
+              <div className="border-2 border-foreground bg-primary p-5 text-primary-foreground sm:p-6">
                 <div className="mb-5 flex items-center gap-3">
                   <Icon name="lightning" size={20} className="text-primary-foreground" aria-hidden="true" />
                   <h3 className="text-lg font-black tracking-tight">Core Skills</h3>
@@ -409,12 +424,12 @@ function HomePage() {
                 </div>
               </div>
 
-              <div className="min-w-0 border-2 border-foreground bg-card p-5 sm:border-4 sm:p-8">
+              <div className="min-w-0 border-2 border-foreground bg-card p-5 sm:p-8">
                 <div className="mb-6 flex items-center gap-3 border-b-2 border-foreground/20 pb-5">
                   <span aria-hidden="true" className="h-2.5 w-2.5 rotate-45 bg-accent" />
                   <h3 className="text-2xl font-black tracking-tight">My Story</h3>
                 </div>
-                <div className="space-y-8 text-base leading-relaxed sm:text-lg">
+                <div className="max-w-[58ch] space-y-8 text-base leading-relaxed sm:text-lg">
                   <div>
                     <p>
                       I drive measurable business impact through AI adoption and innovative go-to-market strategies.
@@ -584,7 +599,7 @@ function HomePage() {
         <HomeOrnament variant={1} />
 
         {/* Writing Section */}
-        <section id="writing" tabIndex={-1} aria-label="Thought leadership" className="border-y-2 border-foreground bg-background py-16 scroll-mt-6 focus:outline-none sm:py-20">
+        <section id="writing" tabIndex={-1} aria-label="Thought leadership" className="border-y-2 border-foreground/20 bg-background py-16 scroll-mt-6 focus:outline-none sm:py-20">
           <div className="container mx-auto max-w-6xl px-4">
             <div className="mb-10 grid gap-6 border-b-2 border-foreground pb-8 md:grid-cols-[1fr_1.2fr] md:gap-12">
               <h2 className="text-4xl font-black leading-[0.95] tracking-tight text-foreground sm:text-5xl lg:text-6xl">THOUGHT LEADERSHIP<span aria-hidden="true" className="text-accent">.</span></h2>
@@ -603,7 +618,7 @@ function HomePage() {
                 href="https://www.cionews.com/post/qualcomm-enterprise-ai-strategy-oversight-brent-summers"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex min-w-0 flex-col items-stretch border-2 border-foreground bg-card p-5 shadow-neo-sm transition-colors hover:bg-primary/10 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-focus-ring focus-visible:ring-offset-4 motion-safe:transition-transform motion-safe:hover:translate-x-0.5 motion-safe:hover:translate-y-0.5 sm:border-4 sm:p-6"
+                className="group flex min-w-0 flex-col items-stretch border-2 border-foreground bg-card p-5 transition-colors hover:bg-primary/10 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-focus-ring focus-visible:ring-offset-4 motion-safe:transition-transform shadow-neo-hover-sm motion-safe:hover:-translate-y-1 sm:p-6"
               >
                 <span className="inline-flex self-start bg-primary text-primary-foreground px-3 py-1 text-sm font-semibold mb-5">
                   AI Strategy
@@ -615,14 +630,14 @@ function HomePage() {
                   From brand voice guardrails to security-first agent design, my approach offers a blueprint for
                   automating AI tasks with intention in marketing organizations.
                 </p>
-                <span className="mt-auto flex min-h-11 items-center justify-between gap-3 border-t-2 border-foreground pt-4 text-sm font-bold text-foreground group-hover:text-primary-text">Read more <span aria-hidden="true">↗</span></span>
+                <span className="mt-auto flex min-h-11 items-center justify-between gap-3 border-t border-foreground/20 pt-4 text-sm font-bold text-foreground group-hover:text-primary-text">Read More <span aria-hidden="true">↗</span></span>
               </a>
 
               <a
                 href="https://contentstrategy.substack.com/p/my-favorite-content-strategy-frameworks"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex min-w-0 flex-col items-stretch border-2 border-foreground bg-card p-5 shadow-neo-sm transition-colors hover:bg-primary/10 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-focus-ring focus-visible:ring-offset-4 motion-safe:transition-transform motion-safe:hover:translate-x-0.5 motion-safe:hover:translate-y-0.5 sm:border-4 sm:p-6"
+                className="group flex min-w-0 flex-col items-stretch border-2 border-foreground bg-card p-5 transition-colors hover:bg-primary/10 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-focus-ring focus-visible:ring-offset-4 motion-safe:transition-transform shadow-neo-hover-sm motion-safe:hover:-translate-y-1 sm:p-6"
               >
                 <span className="inline-flex self-start bg-accent text-accent-foreground px-3 py-1 text-sm font-semibold mb-5">
                   Content Strategy
@@ -631,14 +646,14 @@ function HomePage() {
                 <p className="text-foreground/80 leading-relaxed mb-6">
                   Clarify goals, make editorial decisions, and set priorities with these simple frameworks.
                 </p>
-                <span className="mt-auto flex min-h-11 items-center justify-between gap-3 border-t-2 border-foreground pt-4 text-sm font-bold text-foreground group-hover:text-primary-text">Read more <span aria-hidden="true">↗</span></span>
+                <span className="mt-auto flex min-h-11 items-center justify-between gap-3 border-t border-foreground/20 pt-4 text-sm font-bold text-foreground group-hover:text-primary-text">Read More <span aria-hidden="true">↗</span></span>
               </a>
 
               <a
                 href="https://blinkux.com/ideas/evidence-driven-design-supports-innovation"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex min-w-0 flex-col items-stretch border-2 border-foreground bg-card p-5 shadow-neo-sm transition-colors hover:bg-primary/10 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-focus-ring focus-visible:ring-offset-4 motion-safe:transition-transform motion-safe:hover:translate-x-0.5 motion-safe:hover:translate-y-0.5 sm:border-4 sm:p-6"
+                className="group flex min-w-0 flex-col md:col-span-2 lg:col-span-1 items-stretch border-2 border-foreground bg-card p-5 transition-colors hover:bg-primary/10 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-focus-ring focus-visible:ring-offset-4 motion-safe:transition-transform shadow-neo-hover-sm motion-safe:hover:-translate-y-1 sm:p-6"
               >
                 <span className="inline-flex self-start bg-secondary text-secondary-foreground px-3 py-1 text-sm font-semibold mb-5">
                   Innovation
@@ -648,7 +663,7 @@ function HomePage() {
                   I led marketing at Blink UX for three years. This is a story that explains the design philosophy used
                   to create product for NASA, Amazon, Microsoft , and other notable clients.
                 </p>
-                <span className="mt-auto flex min-h-11 items-center justify-between gap-3 border-t-2 border-foreground pt-4 text-sm font-bold text-foreground group-hover:text-primary-text">Read more <span aria-hidden="true">↗</span></span>
+                <span className="mt-auto flex min-h-11 items-center justify-between gap-3 border-t border-foreground/20 pt-4 text-sm font-bold text-foreground group-hover:text-primary-text">Read More <span aria-hidden="true">↗</span></span>
               </a>
             </div>
 

@@ -14,6 +14,15 @@ interface RSSItem {
   source: 'Content Strategy' | '200 MAX';
 }
 
+// Three reels drawn with the site's own shapes: square, diamond, circle.
+const ReelMark = () => (
+  <span aria-hidden="true" data-testid="reel-mark" className="inline-flex shrink-0 items-center gap-1 border-2 border-current px-1.5 py-1">
+    <span className="h-2 w-2 bg-current" />
+    <span className="h-2 w-2 rotate-45 bg-current" />
+    <span className="h-2 w-2 rounded-full bg-current" />
+  </span>
+);
+
 const AccessibleSlotMachine = () => {
   const [reels, setReels] = useState<[RSSItem | null, RSSItem | null, RSSItem | null]>([null, null, null]);
   const [allItems, setAllItems] = useState<RSSItem[]>([]);
@@ -194,7 +203,7 @@ const AccessibleSlotMachine = () => {
   if (loading) {
     return (
       <section 
-        className="bg-muted/20 border-2 border-foreground p-5 sm:border-4 sm:p-8"
+        className="bg-muted/20 border-2 border-foreground p-5 sm:p-8"
         aria-label="Loading slot machine content"
       >
         <div className="text-center">
@@ -215,7 +224,7 @@ const AccessibleSlotMachine = () => {
 
   return (
     <section 
-      className="bg-muted/20 border-2 border-foreground p-5 relative sm:border-4 sm:p-8"
+      className="bg-muted/20 border-2 border-foreground p-5 relative sm:p-8"
       aria-labelledby="slot-machine-title"
     >
       {/* Screen reader announcements */}
@@ -272,7 +281,7 @@ const AccessibleSlotMachine = () => {
         <button
           onClick={handleSpin}
           disabled={isSpinning.some(spinning => spinning)}
-          className={`w-full sm:w-auto font-bold py-4 px-6 border-2 sm:border-4 border-foreground shadow-neo-sm transition-colors min-h-[44px] motion-safe:transition-transform ${
+          className={`w-full sm:w-auto gap-3 font-bold py-4 px-6 border-2 border-foreground shadow-neo-sm transition-colors min-h-[44px] motion-safe:transition-transform ${
             isSpinning.some(spinning => spinning)
               ? 'bg-muted text-muted-foreground cursor-not-allowed' 
               : 'bg-accent text-accent-foreground motion-safe:hover:translate-x-0.5 motion-safe:hover:translate-y-0.5 hover:bg-accent/90 focus:ring-2 focus:ring-focus-ring focus:ring-offset-2'
@@ -280,7 +289,8 @@ const AccessibleSlotMachine = () => {
           aria-describedby="spin-button-description"
           type="button"
         >
-          {isSpinning.some(spinning => spinning) ? '🎰 SPINNING...' : '🎰 SPIN FOR RANDOM ARTICLES'}
+          <ReelMark />
+          {isSpinning.some(spinning => spinning) ? 'Spinning...' : 'Spin for Random Articles'}
         </button>
         <div id="spin-button-description" className="visually-hidden">
           Activates the slot machine to randomly select and display articles from RSS feeds

@@ -503,3 +503,10 @@ All colors MUST be HSL with AAA contrast ratios.
     .case-study-confetti { display: none; animation: none; }
   }
 }
+
+/* Shared small-label treatment: one size, weight and tracking everywhere */
+@layer components {
+  .eyebrow {
+    @apply text-xs font-black uppercase leading-normal tracking-[0.2em];
+  }
+}

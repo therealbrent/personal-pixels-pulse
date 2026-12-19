@@ -44,3 +44,11 @@
 - [x] Refine section and article layout while preserving all copy and destinations.
 - [x] Align the RSS Slot Machine styling with the shared aesthetic without changing its behavior.
 - [x] Verify links, slot-machine interaction, and desktop/mobile layout.
+
+# Homepage review follow-up (recommendations 1, 3, 4, 9, 10, 11)
+- [x] Lead Selected Work with the WRITER rollout; label the six client projects as earlier work.
+- [x] Reserve heavy borders and shadows for the opening, primary actions, and featured proof.
+- [x] Dock the phone Menu button at the bottom edge so it no longer covers content.
+- [x] Keep 🔹 separators from starting a wrapped line; tidy reading widths, small labels, and the phone eyebrow break.
+- [x] Replace the slot-machine emoji with a geometric mark and use consistent action-label capitalization.
+- [x] Verify phone, tablet, and desktop.
