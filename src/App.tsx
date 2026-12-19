@@ -103,8 +103,9 @@ function HomePage() {
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-8 md:gap-12">
             <span className="text-xs font-black uppercase tracking-widest text-background/60">As Seen In</span>
             <ul className="flex flex-wrap items-center justify-center max-w-[17rem] sm:max-w-none gap-x-6 gap-y-4 sm:gap-x-8 md:gap-x-10">
-              {["Forbes", "UX Magazine", "CIO News", "Adobe", "The Drum"].map((publication) => (
-                <li key={publication} className="text-2xl sm:text-3xl md:text-4xl font-black text-background tracking-tight hover:text-accent transition-colors whitespace-nowrap">
+              {["Forbes", "UX Magazine", "CIO News", "Adobe", "The Drum"].map((publication, index) => (
+                <li key={publication} className="relative text-2xl sm:text-3xl md:text-4xl font-black text-background tracking-tight hover:text-accent transition-colors whitespace-nowrap">
+                  {index > 0 && <span aria-hidden="true" className="absolute top-1/2 -left-3 sm:-left-4 md:-left-5 h-1.5 w-1.5 -translate-x-1/2 -translate-y-1/2 rotate-45 bg-cobalt" />}
                   {publication}
                 </li>
               ))}
