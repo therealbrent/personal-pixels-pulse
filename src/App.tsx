@@ -102,19 +102,13 @@ function HomePage() {
         <div className="container mx-auto px-4">
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-8 md:gap-12">
             <span className="text-xs font-black uppercase tracking-widest text-background/60">As Seen In</span>
-            <div className="flex items-center gap-6 sm:gap-10 md:gap-16">
-              <span className="text-2xl sm:text-3xl md:text-4xl font-black text-background tracking-tight hover:text-accent transition-colors">
-                Forbes
-              </span>
-              <span className="w-2 h-2 bg-accent rotate-45" aria-hidden="true"></span>
-              <span className="text-2xl sm:text-3xl md:text-4xl font-black text-background tracking-tight hover:text-accent transition-colors">
-                UX Magazine
-              </span>
-              <span className="w-2 h-2 bg-accent rotate-45" aria-hidden="true"></span>
-              <span className="text-2xl sm:text-3xl md:text-4xl font-black text-background tracking-tight hover:text-accent transition-colors">
-                CIO News
-              </span>
-            </div>
+            <ul className="flex flex-wrap items-center justify-center gap-x-6 gap-y-4 sm:gap-x-8 md:gap-x-10">
+              {["Forbes", "UX Magazine", "CIO News", "Adobe", "The Drum"].map((publication) => (
+                <li key={publication} className="text-2xl sm:text-3xl md:text-4xl font-black text-background tracking-tight hover:text-accent transition-colors whitespace-nowrap">
+                  {publication}
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </section>
