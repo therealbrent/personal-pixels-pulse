@@ -19,3 +19,4 @@
 - [x] Feature WRITER, the UX Flywheel, and The Drum directly below the opening; put case studies ahead of biography.
 - [x] Keep Vibes discoverable, preserve the menu/footer, and verify desktop/mobile navigation.
 - [x] Update the opening eyebrow to “Enterprise AI Transformation 🔹 GTM Strategy” and verify it.
+- [x] Use the exact 🔹 publication separator and update the human-centered design subhead, retaining Explore Vibes.

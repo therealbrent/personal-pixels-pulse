@@ -91,7 +91,7 @@ function HomePage() {
             </BrutalistButton>
           </div>
           <div className="mt-10 border-t-2 border-foreground/30 pt-5 flex flex-wrap items-center justify-between gap-4 text-sm">
-            <p className="font-bold">Human-centered design is how. Go-to-market is where.</p>
+            <p className="font-bold">Human-centered design is infused into everything I do.</p>
             <Link to="/vibes" className="inline-flex items-center gap-2 min-h-[44px] underline underline-offset-4 font-bold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground">Explore Vibes <Icon name="chevron-right" size={16} aria-hidden="true" /></Link>
           </div>
         </div>
@@ -105,7 +105,7 @@ function HomePage() {
             <ul className="flex flex-wrap items-center justify-center max-w-[17rem] sm:max-w-none gap-x-6 gap-y-4 sm:gap-x-8 md:gap-x-10">
               {["Forbes", "UX Magazine", "CIO News", "Adobe", "The Drum"].map((publication, index) => (
                 <li key={publication} className="relative text-2xl sm:text-3xl md:text-4xl font-black text-background tracking-tight hover:text-accent transition-colors whitespace-nowrap">
-                  {index > 0 && <span aria-hidden="true" className="absolute top-1/2 -left-3 sm:-left-4 md:-left-5 h-1.5 w-1.5 -translate-x-1/2 -translate-y-1/2 rotate-45 bg-cobalt" />}
+                  {index > 0 && <span aria-hidden="true" className="absolute top-1/2 -left-3 sm:-left-4 md:-left-5 -translate-x-1/2 -translate-y-1/2 text-xs leading-none tracking-normal">🔹</span>}
                   {publication}
                 </li>
               ))}
