@@ -35,3 +35,7 @@
 - [x] Improve project-card hierarchy and clearly signal how to open details.
 - [x] Refine readable project dialogs, confetti, and sound without changing content.
 - [x] Verify all six projects, keyboard/mobile behavior, sound controls, and reduced motion.
+
+# About Me presentation
+- [x] Refine the section hierarchy, skills layout, and biography reading column without changing content.
+- [x] Verify content preservation, expanded story, links, and desktop/mobile layout.

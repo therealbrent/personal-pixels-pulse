@@ -378,29 +378,29 @@ function HomePage() {
         </section>
 
         {/* About Section */}
-        <section id="about" className="py-16 bg-muted/20">
-          <div className="container mx-auto px-4">
-            <div className="text-center mb-16">
-              <h2 className="text-5xl md:text-7xl font-bold mb-6 text-foreground">ABOUT ME</h2>
-              <div className="bg-primary p-6 border-4 border-foreground transform -rotate-1 hover:rotate-0 transition-transform duration-300 max-w-3xl mx-auto">
-                <p className="text-xl md:text-2xl font-semibold text-primary-foreground">
+        <section id="about" aria-labelledby="about-heading" className="border-y-2 border-foreground/20 bg-muted/20 py-12 md:py-20">
+          <div className="mx-auto max-w-6xl px-5 md:px-8">
+            <div className="mb-8 grid gap-6 border-b-4 border-foreground pb-8 md:grid-cols-[1fr_1.2fr] md:items-end">
+              <h2 id="about-heading" className="text-4xl font-black leading-none tracking-[-0.05em] text-foreground sm:text-5xl lg:text-6xl">ABOUT ME</h2>
+              <div className="border-l-4 border-primary pl-5">
+                <p className="max-w-md text-xl font-bold leading-snug tracking-tight text-foreground sm:text-2xl">
                   Where Marketing Strategy Meets AI Innovation
                 </p>
               </div>
             </div>
 
-            <div className="max-w-4xl mx-auto">
-              <div className="border-4 border-foreground bg-card p-8 mb-12">
-                <div className="flex items-center mb-6">
-                  <Icon name="lightning" size={32} className="text-accent mr-3" />
-                  <h3 className="text-2xl font-bold">Core Skills</h3>
+            <div className="grid items-start gap-6 lg:grid-cols-[0.7fr_1.6fr] lg:gap-10">
+              <div className="border-2 border-foreground bg-primary p-5 text-primary-foreground shadow-neo-sm sm:border-4 sm:p-6">
+                <div className="mb-5 flex items-center gap-3">
+                  <Icon name="lightning" size={20} className="text-primary-foreground" aria-hidden="true" />
+                  <h3 className="text-lg font-black tracking-tight">Core Skills</h3>
                 </div>
-                <div className="flex flex-wrap gap-3">
+                <div className="grid gap-0">
                   {["Strategic Marketing Leadership", "Human-Centered Design", "AI & Technology Strategy"].map(
                     (skill, index) => (
                       <span
                         key={index}
-                        className="bg-accent text-accent-foreground px-3 py-1 text-sm font-semibold border-2 border-foreground"
+                        className="border-t border-foreground/30 py-4 text-base font-bold leading-snug"
                       >
                         {skill}
                       </span>
@@ -409,12 +409,12 @@ function HomePage() {
                 </div>
               </div>
 
-              <div className="border-4 border-foreground bg-card p-8">
-                <div className="flex items-center mb-6">
-                  <Icon name="check" size={32} className="text-primary mr-3" />
-                  <h3 className="text-2xl font-bold">My Story</h3>
+              <div className="min-w-0 border-2 border-foreground bg-card p-5 sm:border-4 sm:p-8">
+                <div className="mb-6 flex items-center gap-3 border-b-2 border-foreground/20 pb-5">
+                  <span aria-hidden="true" className="h-2.5 w-2.5 rotate-45 bg-accent" />
+                  <h3 className="text-2xl font-black tracking-tight">My Story</h3>
                 </div>
-                <div className="space-y-6 text-lg">
+                <div className="space-y-8 text-base leading-relaxed sm:text-lg">
                   <div>
                     <p>
                       I drive measurable business impact through AI adoption and innovative go-to-market strategies.
@@ -425,7 +425,7 @@ function HomePage() {
                   </div>
 
                   <div>
-                    <h4 className="text-xl font-bold mb-3 text-primary-text">
+                    <h4 className="mb-4 border-t border-foreground/20 pt-6 text-xl font-bold leading-snug tracking-tight text-foreground">
                       How a fan-first mindset shaped my career
                     </h4>
                     <p>
@@ -439,10 +439,12 @@ function HomePage() {
                   </div>
 
                   {!showFullStory && (
-                    <div className="text-center">
+                    <div className="border-t border-foreground/20 pt-6">
                       <button
+                        type="button"
+                        aria-expanded={showFullStory}
                         onClick={() => setShowFullStory(true)}
-                        className="bg-primary text-primary-foreground font-semibold px-6 py-3 border-4 border-foreground shadow-neo-sm hover:shadow-neo-xs hover:translate-x-[2px] hover:translate-y-[2px] transition-all duration-150"
+                        className="w-full border-2 border-foreground bg-primary px-5 py-3 text-sm font-bold text-primary-foreground shadow-neo-sm transition-colors hover:bg-foreground hover:text-background motion-safe:transition-transform motion-safe:hover:translate-x-0.5 motion-safe:hover:translate-y-0.5 sm:w-auto"
                       >
                         Keep reading...
                       </button>
@@ -452,14 +454,14 @@ function HomePage() {
                   {showFullStory && (
                     <>
                       <div>
-                        <h4 className="text-xl font-bold mb-3 text-primary-text">
+                        <h4 className="mb-4 border-t border-foreground/20 pt-6 text-xl font-bold leading-snug tracking-tight text-foreground">
                           The proving ground that sharpened my leadership
                         </h4>
                         <p className="mb-4">
                           Next, I moved agency-side where I learned to pitch big ideas, lead large quality-obsessed
                           teams, and expand into new markets.
                         </p>
-                        <ul className="space-y-3 list-disc list-inside text-base">
+                        <ul className="space-y-5 list-disc pl-5 text-base marker:text-accent">
                           <li>
                             <strong>At Digitaria,</strong> I was the Executive Producer on the Qualcomm account where I
                             had 5 direct reports plus a dynamic project team that sometimes scaled to 40 contributing
@@ -474,7 +476,7 @@ function HomePage() {
                             <ExternalLink
                               href="https://designers.hubspot.com/blog/11-of-the-most-influential-ux-blogs-you-need-to-follow"
                               variant="primary"
-                              className="inline"
+                              className="!inline !min-h-0 !min-w-0 text-foreground hover:text-accent underline underline-offset-4"
                             >
                               HubSpot
                             </ExternalLink>{" "}
@@ -490,7 +492,7 @@ function HomePage() {
                             <ExternalLink
                               href="https://www.youtube.com/watch?v=UEKVb_ZNGk8&list=PL9g8_WUUTpAnAAybzhb8Tx0gD5ZfoiFaI"
                               variant="primary"
-                              className="inline"
+                              className="!inline !min-h-0 !min-w-0 text-foreground hover:text-accent underline underline-offset-4"
                             >
                               hosting meetups
                             </ExternalLink>
@@ -506,7 +508,7 @@ function HomePage() {
                       </div>
 
                       <div>
-                        <h4 className="text-xl font-bold mb-3 text-primary-text">
+                        <h4 className="mb-4 border-t border-foreground/20 pt-6 text-xl font-bold leading-snug tracking-tight text-foreground">
                           The opportunity to drive outsized impact in an enterprise
                         </h4>
                         <p className="mb-4">
@@ -514,7 +516,7 @@ function HomePage() {
                           early champion for Generative AI. Now, I am the Global Lead for AI Platforms & GTM Innovation.
                           Some of my key achievements include:
                         </p>
-                        <ul className="space-y-2 list-disc list-inside text-base">
+                        <ul className="space-y-3 list-disc pl-5 text-base marker:text-accent">
                           <li>
                             Established and scaled an award-winning ABM program that influences billions in annual
                             pipeline across several business units.
@@ -531,11 +533,11 @@ function HomePage() {
                       </div>
 
                       <div>
-                        <h4 className="text-xl font-bold mb-3 text-primary-text">My unique blend of leadership</h4>
+                        <h4 className="mb-4 border-t border-foreground/20 pt-6 text-xl font-bold leading-snug tracking-tight text-foreground">My unique blend of leadership</h4>
                         <p className="mb-4">
                           My leadership approach bridges the gap between visionary strategy and tactical execution.
                         </p>
-                        <ul className="space-y-2 list-disc list-inside text-base mb-4">
+                        <ul className="mb-4 space-y-3 list-disc pl-5 text-base marker:text-accent">
                           <li>
                             <strong>I start with empathy.</strong> Understanding users, customers, and teammates is fuel
                             for innovation.
@@ -558,12 +560,12 @@ function HomePage() {
                       </div>
 
                       <div>
-                        <h4 className="text-xl font-bold mb-3 text-primary-text">Beyond the day job</h4>
+                        <h4 className="mb-4 border-t border-foreground/20 pt-6 text-xl font-bold leading-snug tracking-tight text-foreground">Beyond the day job</h4>
                         <p>
                           In October 2025, I accepted UC San Diego's invitation to become{" "}
                           <Link
                             to="/designer-in-residence"
-                            className="text-primary hover:text-primary/80 underline font-semibold"
+                            className="!inline !min-h-0 !min-w-0 font-semibold text-foreground hover:text-accent underline underline-offset-4"
                           >
                             Designer-in-Residence
                           </Link>
