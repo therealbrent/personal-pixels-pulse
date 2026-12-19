@@ -156,7 +156,7 @@ const AccessibleSlotMachine = () => {
         </div>
 
         {/* Featured Image - 16:9 aspect ratio */}
-        <div className="mb-3 border-2 border-foreground overflow-hidden aspect-video">
+        <div className="mb-3 shrink-0 border-2 border-foreground overflow-hidden aspect-video">
           <img 
             src={item.image || placeholder1} 
             alt={`Featured image for article: ${item.title}`}
@@ -168,12 +168,12 @@ const AccessibleSlotMachine = () => {
         </div>
 
         {/* Title */}
-        <h4 className="text-lg font-bold mb-3 text-foreground leading-snug line-clamp-2">
+        <h4 className="h-[2.75em] shrink-0 text-lg font-bold mb-3 text-foreground leading-snug line-clamp-2">
           {item.title}
         </h4>
 
         {/* Description */}
-        <p className="text-sm text-foreground/80 mb-5 leading-relaxed line-clamp-3">
+        <p className="h-[4.875em] shrink-0 text-sm text-foreground/80 mb-5 leading-relaxed line-clamp-3">
           {item.description}
         </p>
 
