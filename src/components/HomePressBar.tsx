@@ -32,7 +32,7 @@ export default function HomePressBar() {
       <div className="container mx-auto px-4">
         <div className="flex flex-col items-center justify-center gap-4 xl:flex-row xl:gap-12">
           <span className="eyebrow shrink-0 text-background/60">As Seen In</span>
-          <ul ref={listRef} className="flex max-w-[17rem] flex-wrap items-center justify-center gap-x-6 gap-y-3 sm:max-w-none sm:gap-x-8 md:gap-x-10">
+          <ul ref={listRef} className="flex max-w-[17rem] flex-wrap items-center justify-center gap-x-6 gap-y-3 sm:max-w-xl sm:gap-x-8 lg:max-w-none md:gap-x-10">
             {publications.map((publication, index) => (
               <li key={publication} className="relative whitespace-nowrap text-2xl font-black tracking-tight text-background transition-colors hover:text-accent sm:text-3xl md:text-4xl">
                 {index > 0 && !lineStarts[index] && (
