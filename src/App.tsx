@@ -72,7 +72,7 @@ function HomePage() {
       <section id="home" aria-labelledby="home-heading" className="relative overflow-hidden bg-primary text-primary-foreground border-b-4 border-foreground">
         <div aria-hidden="true" className="absolute -right-12 top-16 h-44 w-44 rotate-12 border-[12px] border-foreground/10 hidden md:block" />
         <div className="max-w-6xl mx-auto px-5 md:px-8 pt-16 pb-12 md:pt-24 md:pb-16 relative">
-          <p className="text-xs md:text-sm font-black uppercase tracking-[0.2em] mb-8">Brent Summers / AI transformation + go-to-market</p>
+          <p className="text-xs md:text-sm font-black uppercase tracking-[0.2em] mb-8">Enterprise AI Transformation 🔹 GTM Strategy</p>
           <h1 id="home-heading" className="max-w-5xl text-[clamp(2.6rem,6.4vw,5.8rem)] font-black tracking-tighter leading-[1.05]">
             I lead the <span className="relative inline-block"><span aria-hidden="true" className="absolute inset-x-0 bottom-1 h-[0.28em] bg-background -rotate-1" /><span className="relative">human side</span></span><br className="hidden md:block" /> of AI transformation.
           </h1>
