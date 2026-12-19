@@ -446,7 +446,7 @@ function HomePage() {
                         onClick={() => setShowFullStory(true)}
                         className="w-full border-2 border-foreground bg-primary px-5 py-3 text-sm font-bold text-primary-foreground shadow-neo-sm transition-colors hover:bg-foreground hover:text-background motion-safe:transition-transform motion-safe:hover:translate-x-0.5 motion-safe:hover:translate-y-0.5 sm:w-auto"
                       >
-                        Keep reading...
+                        Read More
                       </button>
                     </div>
                   )}
