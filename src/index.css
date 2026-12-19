@@ -287,6 +287,29 @@ All colors MUST be HSL with AAA contrast ratios.
     }
   }
 
+  /* Small scroll-driven ornaments; transforms leave the surrounding content still. */
+  .home-ornament {
+    --ornament-shift: 0px;
+    --ornament-turn: 0deg;
+  }
+  .ornament-forward {
+    transform: translateX(var(--ornament-shift)) rotate(var(--ornament-turn));
+  }
+  .ornament-backward {
+    transform: translateX(calc(-1 * var(--ornament-shift))) rotate(calc(-1 * var(--ornament-turn)));
+  }
+  .ornament-diamond {
+    transform: translateX(var(--ornament-shift)) rotate(calc(45deg + var(--ornament-turn)));
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .home-ornament span {
+      transform: none;
+    }
+    .home-ornament .ornament-diamond {
+      transform: rotate(45deg);
+    }
+  }
+
   /* Text utilities for accessibility */
   .text-balance {
     text-wrap: balance;

@@ -20,3 +20,8 @@
 - [x] Keep Vibes discoverable, preserve the menu/footer, and verify desktop/mobile navigation.
 - [x] Update the opening eyebrow to “Enterprise AI Transformation 🔹 GTM Strategy” and verify it.
 - [x] Use the exact 🔹 publication separator and update the human-centered design subhead, retaining Explore Vibes.
+
+# Homepage ornaments
+- [x] Replace heavy ornamental bands with thin rules and small, sparse shapes.
+- [x] Add subtle scroll-driven movement and respect reduced-motion preferences.
+- [x] Verify all separators and unchanged content on desktop/mobile.

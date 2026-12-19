@@ -18,6 +18,7 @@ import CareerTimelinePage from "./components/CareerTimelinePage";
 import MediaPage from "./components/MediaPage";
 import VibesPage from "./components/VibesPage";
 import HomeV2Page from "./components/HomeV2Page";
+import HomeOrnament from "./components/HomeOrnament";
 import V2HomePage from "./components/v2/V2HomePage";
 import V2WorkPage from "./components/v2/V2WorkPage";
 import V2IdeasPage from "./components/v2/V2IdeasPage";
@@ -163,43 +164,7 @@ function HomePage() {
           </div>
         </section>
 
-        {/* Brutalist Separator - Zigzag Pattern */}
-        <div className="relative overflow-hidden" role="presentation" aria-hidden="true">
-          <div className="h-20 bg-gradient-to-br from-accent via-secondary to-primary relative">
-            <div className="absolute inset-0 bg-background/30">
-              <div className="h-full w-full bg-gradient-to-t from-foreground/10 to-transparent"></div>
-            </div>
-            {/* Decorative shapes that spill outside bounds */}
-            <div
-              className="absolute -top-3 left-8 w-12 h-16 bg-accent border-2 border-foreground transform -skew-y-45 transform-gpu will-change-[transform] transition-transform duration-300 ease-out hover:animate-parallax-hover motion-reduce:hover:animate-none motion-reduce:transition-none"
-              style={{ ["--p-x" as any]: "2px", ["--p-y" as any]: "-2px", ["--p-rot" as any]: "3deg" }}
-            ></div>
-            <div
-              className="absolute top-2 left-24 w-8 h-8 bg-primary border-2 border-foreground transform rotate-45 transform-gpu will-change-[transform] transition-transform duration-300 ease-out hover:animate-parallax-hover motion-reduce:hover:animate-none motion-reduce:transition-none"
-              style={{ ["--p-x" as any]: "3px", ["--p-y" as any]: "2px", ["--p-rot" as any]: "4deg" }}
-            ></div>
-            <div
-              className="absolute -bottom-2 left-40 w-16 h-6 bg-secondary border-2 border-foreground transform skew-x-45 transform-gpu will-change-[transform] transition-transform duration-300 ease-out hover:animate-parallax-hover motion-reduce:hover:animate-none motion-reduce:transition-none"
-              style={{ ["--p-x" as any]: "-2px", ["--p-y" as any]: "2px", ["--p-rot" as any]: "-3deg" }}
-            ></div>
-            <div
-              className="absolute top-1 right-32 w-6 h-24 bg-secondary border-2 border-foreground transform rotate-30 transform-gpu will-change-[transform] transition-transform duration-300 ease-out hover:animate-parallax-hover motion-reduce:hover:animate-none motion-reduce:transition-none"
-              style={{ ["--p-x" as any]: "-3px", ["--p-y" as any]: "-1px", ["--p-rot" as any]: "3deg" }}
-            ></div>
-            <div
-              className="absolute -bottom-4 right-16 w-10 h-10 bg-accent border-2 border-foreground transform -rotate-30 transform-gpu will-change-[transform] transition-transform duration-300 ease-out hover:animate-parallax-hover motion-reduce:hover:animate-none motion-reduce:transition-none"
-              style={{ ["--p-x" as any]: "3px", ["--p-y" as any]: "-2px", ["--p-rot" as any]: "-4deg" }}
-            ></div>
-            <div
-              className="absolute -top-2 right-4 w-14 h-14 bg-primary border-4 border-foreground transform rotate-45 transform-gpu will-change-[transform] transition-transform duration-300 ease-out hover:animate-parallax-hover motion-reduce:hover:animate-none motion-reduce:transition-none"
-              style={{ ["--p-x" as any]: "4px", ["--p-y" as any]: "-3px", ["--p-rot" as any]: "5deg" }}
-            ></div>
-            <div
-              className="absolute top-6 left-64 w-4 h-12 bg-secondary border-2 border-foreground transform -skew-x-30 transform-gpu will-change-[transform] transition-transform duration-300 ease-out hover:animate-parallax-hover motion-reduce:hover:animate-none motion-reduce:transition-none"
-              style={{ ["--p-x" as any]: "1px", ["--p-y" as any]: "-1px", ["--p-rot" as any]: "2deg" }}
-            ></div>
-          </div>
-        </div>
+        <HomeOrnament variant={0} />
 
         {/* Case Studies Section */}
         <section id="case-studies" tabIndex={-1} aria-label="Selected work case studies" className="py-16 scroll-mt-6 focus:outline-none">
@@ -605,43 +570,7 @@ function HomePage() {
           </div>
         </section>
 
-        {/* Brutalist Separator - Diagonal Pattern */}
-        <div className="relative overflow-hidden">
-          <div className="h-20 bg-gradient-to-l from-destructive via-primary to-accent relative">
-            <div className="absolute inset-0">
-              <div className="h-full w-full bg-foreground/20 transform skew-x-12"></div>
-            </div>
-            {/* Dynamic shapes with spillover */}
-            <div
-              className="absolute -top-4 left-16 w-20 h-8 bg-secondary border-3 border-foreground transform -skew-x-12 transform-gpu will-change-[transform] transition-transform duration-300 ease-out hover:animate-parallax-hover motion-reduce:hover:animate-none motion-reduce:transition-none"
-              style={{ ["--p-x" as any]: "2px", ["--p-y" as any]: "-1px", ["--p-rot" as any]: "3deg" }}
-            ></div>
-            <div
-              className="absolute top-3 right-24 w-12 h-12 bg-primary border-4 border-foreground transform rotate-12 transform-gpu will-change-[transform] transition-transform duration-300 ease-out hover:animate-parallax-hover motion-reduce:hover:animate-none motion-reduce:transition-none"
-              style={{ ["--p-x" as any]: "3px", ["--p-y" as any]: "-2px", ["--p-rot" as any]: "4deg" }}
-            ></div>
-            <div
-              className="absolute -bottom-3 right-8 w-16 h-16 bg-destructive border-3 border-foreground transform -rotate-45 transform-gpu will-change-[transform] transition-transform duration-300 ease-out hover:animate-parallax-hover motion-reduce:hover:animate-none motion-reduce:transition-none"
-              style={{ ["--p-x" as any]: "4px", ["--p-y" as any]: "3px", ["--p-rot" as any]: "-5deg" }}
-            ></div>
-            <div
-              className="absolute top-1 left-48 w-6 h-18 bg-accent border-2 border-foreground transform skew-y-12 transform-gpu will-change-[transform] transition-transform duration-300 ease-out hover:animate-parallax-hover motion-reduce:hover:animate-none motion-reduce:transition-none"
-              style={{ ["--p-x" as any]: "1px", ["--p-y" as any]: "-2px", ["--p-rot" as any]: "2deg" }}
-            ></div>
-            <div
-              className="absolute -top-1 left-72 w-18 h-4 bg-secondary border-2 border-foreground transform rotate-60 transform-gpu will-change-[transform] transition-transform duration-300 ease-out hover:animate-parallax-hover motion-reduce:hover:animate-none motion-reduce:transition-none"
-              style={{ ["--p-x" as any]: "2px", ["--p-y" as any]: "-1px", ["--p-rot" as any]: "3deg" }}
-            ></div>
-            <div
-              className="absolute bottom-2 left-96 w-8 h-10 bg-primary border-2 border-foreground transform -skew-y-30 transform-gpu will-change-[transform] transition-transform duration-300 ease-out hover:animate-parallax-hover motion-reduce:hover:animate-none motion-reduce:transition-none"
-              style={{ ["--p-x" as any]: "2px", ["--p-y" as any]: "1px", ["--p-rot" as any]: "-3deg" }}
-            ></div>
-            <div
-              className="absolute -bottom-2 right-40 w-5 h-14 bg-accent border-2 border-foreground transform rotate-75 transform-gpu will-change-[transform] transition-transform duration-300 ease-out hover:animate-parallax-hover motion-reduce:hover:animate-none motion-reduce:transition-none"
-              style={{ ["--p-x" as any]: "1px", ["--p-y" as any]: "2px", ["--p-rot" as any]: "2deg" }}
-            ></div>
-          </div>
-        </div>
+        <HomeOrnament variant={1} />
 
         {/* Writing Section */}
         <section id="writing" tabIndex={-1} aria-label="Thought leadership" className="py-16 scroll-mt-6 focus:outline-none">
@@ -726,44 +655,7 @@ function HomePage() {
           </div>
         </section>
 
-        {/* Brutalist Separator */}
-        <div className="relative overflow-hidden">
-          <div className="h-20 bg-gradient-to-r from-primary via-accent to-secondary relative">
-            <div className="absolute inset-0 bg-foreground/10">
-              <div className="h-full w-full bg-gradient-to-r from-transparent via-background/20 to-transparent transform -skew-y-1"></div>
-            </div>
-            {/* Explosive shape arrangement */}
-            <div
-              className="absolute -top-6 left-12 w-16 h-16 bg-destructive border-4 border-foreground transform rotate-45 transform-gpu will-change-[transform] transition-transform duration-300 ease-out hover:animate-parallax-hover motion-reduce:hover:animate-none motion-reduce:transition-none"
-              style={{ ["--p-x" as any]: "4px", ["--p-y" as any]: "-2px", ["--p-rot" as any]: "5deg" }}
-            ></div>
-            <div
-              className="absolute top-4 right-20 w-10 h-12 bg-accent border-3 border-foreground transform -skew-x-45 transform-gpu will-change-[transform] transition-transform duration-300 ease-out hover:animate-parallax-hover motion-reduce:hover:animate-none motion-reduce:transition-none"
-              style={{ ["--p-x" as any]: "2px", ["--p-y" as any]: "1px", ["--p-rot" as any]: "-3deg" }}
-            ></div>
-            <div
-              className="absolute -bottom-4 right-40 w-8 h-8 bg-primary border-2 border-foreground transform rotate-45 transform-gpu will-change-[transform] transition-transform duration-300 ease-out hover:animate-parallax-hover motion-reduce:hover:animate-none motion-reduce:transition-none"
-              style={{ ["--p-x" as any]: "2px", ["--p-y" as any]: "-2px", ["--p-rot" as any]: "3deg" }}
-            ></div>
-            <div
-              className="absolute top-1 left-32 w-22 h-6 bg-secondary border-2 border-foreground transform -skew-x-12 transform-gpu will-change-[transform] transition-transform duration-300 ease-out hover:animate-parallax-hover motion-reduce:hover:animate-none motion-reduce:transition-none"
-              style={{ ["--p-x" as any]: "1px", ["--p-y" as any]: "1px", ["--p-rot" as any]: "-2deg" }}
-            ></div>
-            <div
-              className="absolute -top-2 left-64 w-6 h-18 bg-destructive border-2 border-foreground transform rotate-30 transform-gpu will-change-[transform] transition-transform duration-300 ease-out hover:animate-parallax-hover motion-reduce:hover:animate-none motion-reduce:transition-none"
-              style={{ ["--p-x" as any]: "2px", ["--p-y" as any]: "-1px", ["--p-rot" as any]: "3deg" }}
-            ></div>
-            <div
-              className="absolute bottom-1 right-8 w-12 h-4 bg-accent border-2 border-foreground transform skew-y-45 transform-gpu will-change-[transform] transition-transform duration-300 ease-out hover:animate-parallax-hover motion-reduce:hover:animate-none motion-reduce:transition-none"
-              style={{ ["--p-x" as any]: "2px", ["--p-y" as any]: "1px", ["--p-rot" as any]: "3deg" }}
-            ></div>
-            <div
-              className="absolute -bottom-3 left-80 w-14 h-10 bg-primary border-3 border-foreground transform -rotate-60 transform-gpu will-change-[transform] transition-transform duration-300 ease-out hover:animate-parallax-hover motion-reduce:hover:animate-none motion-reduce:transition-none"
-              style={{ ["--p-x" as any]: "-3px", ["--p-y" as any]: "2px", ["--p-rot" as any]: "-4deg" }}
-            ></div>
-          </div>
-        </div>
-
+        <HomeOrnament variant={2} />
 
       </main>
     </div>
