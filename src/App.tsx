@@ -1,5 +1,6 @@
 import { BrowserRouter as Router, Routes, Route, Navigate, useLocation, Link } from "react-router-dom";
 import { useState, useEffect } from "react";
+import { Volume2, VolumeX } from "lucide-react";
 import { Icon } from "./components/ui/icon";
 import { BrutalistButton } from "./components/ui/BrutalistButton";
 import { ExternalLink } from "./components/ui/ExternalLink";
@@ -45,6 +46,7 @@ interface CaseStudyCardProps {
 function HomePage() {
   const [showFullStory, setShowFullStory] = useState(false);
   const drumInterview = thoughtLeadershipData.find((item) => item.id === "the-drum-judge-of-the-day-2026");
+  const [caseStudySoundEnabled, setCaseStudySoundEnabled] = useState(true);
   const uxFlywheel = thoughtLeadershipData.find((item) => item.id === "ux-flywheel-2020");
 
   const scrollToSection = (sectionId: string) => {
@@ -162,22 +164,28 @@ function HomePage() {
         <HomeOrnament variant={0} />
 
         {/* Case Studies Section */}
-        <section id="case-studies" tabIndex={-1} aria-label="Selected work case studies" className="py-16 scroll-mt-6 focus:outline-none">
-          <div className="container mx-auto px-4">
-            <div className="text-center mb-16">
-              <h2 className="text-5xl md:text-7xl font-bold mb-6 text-foreground">CASE STUDIES</h2>
-              <p className="text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed">
+        <section id="case-studies" tabIndex={-1} aria-label="Selected work case studies" className="py-12 md:py-20 scroll-mt-6 focus:outline-none">
+          <div className="mx-auto max-w-6xl px-5 md:px-8">
+            <div className="mb-8 grid gap-6 border-b-4 border-foreground pb-8 md:grid-cols-[1fr_1.2fr] md:items-end">
+              <h2 className="text-4xl sm:text-5xl lg:text-6xl font-black leading-none tracking-[-0.05em] text-foreground">CASE STUDIES<span aria-hidden="true" className="text-accent">.</span></h2>
+              <p className="text-base text-muted-foreground leading-relaxed">
                 These are a few successful technology projects and my client collaborators. Click in for more details
                 about my contributions. If you're more interested in some eye candy then check out these{" "}
-                <a href="/design-case-studies" className="text-primary-text hover:text-accent underline">
+                <Link to="/design-case-studies" className="!inline !min-h-0 !min-w-0 font-bold text-foreground hover:text-accent underline underline-offset-4">
                   design case studies
-                </a>
+                </Link>
                 .
               </p>
             </div>
 
+            <div className="mb-6 flex justify-end">
+              <button type="button" aria-label="Case study sound" aria-pressed={caseStudySoundEnabled} onClick={() => setCaseStudySoundEnabled(enabled => !enabled)} className="gap-2 border-2 border-foreground px-3 py-2 text-xs font-bold text-foreground transition-colors hover:bg-primary">
+                {caseStudySoundEnabled ? <Volume2 size={16} aria-hidden="true" /> : <VolumeX size={16} aria-hidden="true" />}
+                Sound {caseStudySoundEnabled ? "on" : "off"}
+              </button>
+            </div>
             {/* Performance-optimized case study cards */}
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
+            <div className="grid items-stretch gap-5 md:grid-cols-2">
               <CaseStudyCard
                 title="SUMO LOGIC"
                 tag="Craft CMS"
@@ -194,6 +202,7 @@ function HomePage() {
                 ]}
                 logoSrc="/lovable-uploads/d1bb2915-782f-4b5a-b60b-08b9094dcdc1.png"
                 logoAlt="Sumo Logic logo"
+                soundEnabled={caseStudySoundEnabled}
                 cardIndex={0}
               />
 
@@ -214,6 +223,7 @@ function HomePage() {
                 ]}
                 logoSrc="/lovable-uploads/26b28675-053b-424c-ad22-a082f58d3937.png"
                 logoAlt="Elastic logo"
+                soundEnabled={caseStudySoundEnabled}
                 cardIndex={1}
               />
 
@@ -234,6 +244,7 @@ function HomePage() {
                 ]}
                 logoSrc="/lovable-uploads/fcdc8d21-8816-48fb-ac54-3140bf151296.png"
                 logoAlt="Amazon logo"
+                soundEnabled={caseStudySoundEnabled}
                 cardIndex={2}
               />
 
@@ -253,6 +264,7 @@ function HomePage() {
                 ]}
                 logoSrc="/lovable-uploads/f09455ec-ba6d-44e8-bf98-5b6023cd43fd.png"
                 logoAlt="Pivotal logo"
+                soundEnabled={caseStudySoundEnabled}
                 cardIndex={3}
               />
 
@@ -272,6 +284,7 @@ function HomePage() {
                 ]}
                 logoSrc="/lovable-uploads/5c60a0c9-273d-43a9-a4e6-226e8538a08c.png"
                 logoAlt="HP logo"
+                soundEnabled={caseStudySoundEnabled}
                 cardIndex={4}
               />
 
@@ -291,60 +304,61 @@ function HomePage() {
                 ]}
                 logoSrc="/lovable-uploads/6cbd7f55-af1e-4682-aaf1-58ae638c0c99.png"
                 logoAlt="New Relic logo"
+                soundEnabled={caseStudySoundEnabled}
                 cardIndex={5}
               />
             </div>
 
             {/* Testimonials */}
-            <div className="mt-20">
-              <div className="text-center mb-12">
-                <h3 className="text-3xl font-bold text-foreground mb-4">KIND WORDS FROM GREAT HUMANS</h3>
+            <div className="mt-16 border-t-4 border-foreground pt-10 md:mt-20">
+              <div className="mb-8 max-w-3xl">
+                <h3 className="text-2xl sm:text-3xl font-black tracking-tight text-foreground mb-4">KIND WORDS FROM GREAT HUMANS</h3>
                 <p className="text-xl text-muted-foreground">
                   <em>"Let strangers tell your story. It sounds better that way."</em> — ChatGPT
                 </p>
               </div>
-              <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
-                <div className="border-4 border-foreground bg-card p-6">
-                  <blockquote className="text-lg italic text-muted-foreground mb-6">
+              <div className="grid md:grid-cols-2 gap-5">
+                <div className="flex flex-col border-2 border-foreground bg-card p-6 sm:p-8">
+                  <blockquote className="flex-1 border-l-4 border-primary pl-4 text-base leading-relaxed text-muted-foreground mb-6">
                     "Brent brings a great mix of strategy and execution to our company's account. Like most fast-moving
                     start-ups, we juggle needing great content along with 'big picture' thinking. Brent consistently
                     manages the day-to-day while continuing to bring new, fresh ideas to our marketing strategy."
                   </blockquote>
-                  <div className="text-right">
+                  <div className="border-t border-foreground/20 pt-4">
                     <p className="font-bold text-foreground">Elyse Phillips</p>
                     <p className="text-sm text-muted-foreground">VP of Marketing, Elastic</p>
                   </div>
                 </div>
 
-                <div className="border-4 border-foreground bg-card p-6">
-                  <blockquote className="text-lg italic text-muted-foreground mb-6">
+                <div className="flex flex-col border-2 border-foreground bg-card p-6 sm:p-8">
+                  <blockquote className="flex-1 border-l-4 border-primary pl-4 text-base leading-relaxed text-muted-foreground mb-6">
                     "Brent Summers is one of the smartest people I have ever had the pleasure to collaborate with. His
                     attention to detail and care for the end user comes through in everything he does. Brent and his
                     team helped us create a beautiful Web experience that eclipsed the previous site in every facet.
                     From design to conversion, it was a revelation."
                   </blockquote>
-                  <div className="text-right">
+                  <div className="border-t border-foreground/20 pt-4">
                     <p className="font-bold text-foreground">Michael Weir</p>
                     <p className="text-sm text-muted-foreground">Sr. Director of Marketing, Pivotal</p>
                   </div>
                 </div>
 
-                <div className="border-4 border-foreground bg-card p-6">
-                  <blockquote className="text-lg italic text-muted-foreground mb-6">
+                <div className="flex flex-col border-2 border-foreground bg-card p-6 sm:p-8">
+                  <blockquote className="flex-1 border-l-4 border-primary pl-4 text-base leading-relaxed text-muted-foreground mb-6">
                     "Brent is hands down the best manager I've had. He takes the time to understand you as a person so
                     he can advocate for your growth in a way that aligns with company goals. He shares his expertise
                     while being open to new ways of doing things. He's detail and process-orientated but leaves room for
                     creativity. He's an excellent mentor, collaborator, and leader. My confidence as a marketer has
                     grown 10x since he stepped in to lead the team."
                   </blockquote>
-                  <div className="text-right">
+                  <div className="border-t border-foreground/20 pt-4">
                     <p className="font-bold text-foreground">Taylor Odgers</p>
                     <p className="text-sm text-muted-foreground">Marketing Lead, Metalab</p>
                   </div>
                 </div>
 
-                <div className="border-4 border-foreground bg-card p-6">
-                  <blockquote className="text-lg italic text-muted-foreground mb-6">
+                <div className="flex flex-col border-2 border-foreground bg-card p-6 sm:p-8">
+                  <blockquote className="flex-1 border-l-4 border-primary pl-4 text-base leading-relaxed text-muted-foreground mb-6">
                     "I had the immense good fortune to report to Brent on the marketing team at Blink UX. Though we have
                     both moved on to other organizations, I am lucky to continue to call on him for counsel and
                     mentorship. Brent is strategic, ambitious, and smart. He brings a degree of rigor and grit to his
@@ -353,7 +367,7 @@ function HomePage() {
                     I felt empowered to do my most bold and creative work, confident that he had my back in ways big and
                     small. Any team would be lucky to have him."
                   </blockquote>
-                  <div className="text-right">
+                  <div className="border-t border-foreground/20 pt-4">
                     <p className="font-bold text-foreground">Sara Keats</p>
                     <p className="text-sm text-muted-foreground">Marketing Manager, Blink</p>
                   </div>

@@ -30,3 +30,8 @@
 - [x] Refine the header and footer with clear type hierarchy and restrained geometric accents.
 - [x] Make the menu easy to discover and navigate with mouse, touch, and keyboard.
 - [x] Use the same shared frame on all pages, including /v2, and verify desktop/mobile behavior.
+
+# Homepage case-study refinement
+- [x] Improve project-card hierarchy and clearly signal how to open details.
+- [x] Refine readable project dialogs, confetti, and sound without changing content.
+- [x] Verify all six projects, keyboard/mobile behavior, sound controls, and reduced motion.
