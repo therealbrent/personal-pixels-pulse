@@ -26,6 +26,7 @@ import V2AboutPage from "./components/v2/V2AboutPage";
 import V2ContactPage from "./components/v2/V2ContactPage";
 import { LazyImage } from "./components/LazyImage";
 import SEO from "./components/SEO";
+import { thoughtLeadershipData } from "./data/thoughtLeadership";
 import { CommandPalette } from "./components/CommandPalette";
 import { AmbientContextBar } from "./components/AmbientContextBar";
 import { CommandFAB } from "./components/CommandFAB";
@@ -47,102 +48,57 @@ interface CaseStudyCardProps {
 
 function HomePage() {
   const [showFullStory, setShowFullStory] = useState(false);
+  const drumInterview = thoughtLeadershipData.find((item) => item.id === "the-drum-judge-of-the-day-2026");
+  const uxFlywheel = thoughtLeadershipData.find((item) => item.id === "ux-flywheel-2020");
 
   const scrollToSection = (sectionId: string) => {
-    document.getElementById(sectionId)?.scrollIntoView({ behavior: "smooth" });
+    const section = document.getElementById(sectionId);
+    section?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
+    section?.focus({ preventScroll: true });
   };
 
   return (
     <div className="min-h-screen bg-background text-foreground page-transition">
       <SEO
-        title="Brent Summers, AI-Powered Marketing Leader & Strategist"
-        description="Transformational leader combining strategic vision, technical implementation, and behavior change."
-        ogTitle="Meet Brent Summers: AI-Powered Marketing Leader, Leveraging Generative AI since June 2020."
-        ogDescription="I'm here to transform how enterprise marketing teams plan campaigns, organize teams, create content, and grow skills."
+        title="Brent Summers — The Human Side of AI Transformation"
+        description="I help marketing and sales teams build AI into everyday work and keep people accountable for the decisions that matter."
+        ogTitle="I lead the human side of AI transformation."
+        ogDescription="I help marketing and sales teams build AI into everyday work and keep people accountable for the decisions that matter."
         ogImage="/og-images/home.png"
         canonicalUrl="/"
       />
 
-      {/* Hero Section */}
-      <header
-        id="home"
-        className="h-screen flex flex-col justify-center items-center relative bg-gradient-to-br from-accent/20 via-primary/15 to-secondary/5 px-4 overflow-hidden"
-      >
-        {/* Decorative geometric elements */}
-        <div
-          className="absolute top-20 left-10 w-24 h-24 border-8 border-accent/30 rotate-12 hidden lg:block"
-          aria-hidden="true"
-        ></div>
-        <div
-          className="absolute bottom-32 right-16 w-32 h-32 bg-cobalt/20 -rotate-6 hidden lg:block"
-          aria-hidden="true"
-        ></div>
-        <div
-          className="absolute top-1/3 right-1/4 w-16 h-16 border-8 border-oxblood/40 rotate-45 hidden md:block"
-          aria-hidden="true"
-        ></div>
-
-        <div className="text-center max-w-5xl mx-auto relative z-10">
-          <div className="inline-block mb-6 px-6 py-2 border-4 border-foreground bg-background transform -rotate-1 hover:rotate-0 transition-transform duration-300">
-            <p className="text-xs md:text-sm text-foreground font-black tracking-widest uppercase">
-              This site was vibe coded
-            </p>
-          </div>
-
-          <h1 className="text-5xl md:text-7xl lg:text-8xl font-black mb-8 tracking-tighter leading-none">
-            <span className="block text-foreground mb-6 animate-fade-in" style={{ animationDelay: "0.1s" }}>
-              AI-POWERED
-            </span>
-
-            <span className="block relative inline-block animate-fade-in" style={{ animationDelay: "0.3s" }}>
-              <span className="inline-block px-8 py-4 bg-accent text-foreground border-8 border-foreground transform rotate-2 hover:rotate-0 hover:scale-105 transition-all duration-300 shadow-[8px_8px_0px_0px_rgba(38,38,38,1)]">
-                LEADER
-              </span>
-            </span>
+      {/* Human-centered opening */}
+      <section id="home" aria-labelledby="home-heading" className="relative overflow-hidden bg-primary text-primary-foreground border-b-4 border-foreground">
+        <div aria-hidden="true" className="absolute -right-12 top-16 h-44 w-44 rotate-12 border-[12px] border-foreground/10 hidden md:block" />
+        <div className="max-w-6xl mx-auto px-5 md:px-8 pt-16 pb-12 md:pt-24 md:pb-16 relative">
+          <p className="text-xs md:text-sm font-black uppercase tracking-[0.2em] mb-8">Brent Summers / AI transformation + go-to-market</p>
+          <h1 id="home-heading" className="max-w-5xl text-[clamp(2.6rem,6.4vw,5.8rem)] font-black tracking-tighter leading-[1.05]">
+            I lead the <span className="relative inline-block"><span aria-hidden="true" className="absolute inset-x-0 bottom-1 h-[0.28em] bg-background -rotate-1" /><span className="relative">human side</span></span><br className="hidden md:block" /> of AI transformation.
           </h1>
-
-          <div className="max-w-2xl mx-auto mb-10 animate-fade-in" style={{ animationDelay: "0.5s" }}>
-            <div className="bg-secondary p-8 border-6 border-foreground transform -rotate-1 hover:rotate-0 transition-all duration-300 shadow-[12px_12px_0px_0px_rgba(38,38,38,0.3)]">
-              <p className="text-xl md:text-3xl font-black text-secondary-foreground leading-tight">
-                Leveraging Generative AI Since June 2020
-              </p>
-              <div className="flex justify-center items-center gap-3 mt-4">
-                <span className="inline-block w-3 h-3 bg-foreground"></span>
-                <p className="text-base md:text-xl font-bold text-secondary-foreground/90">
-                  AI • User Experience • GTM Innovation
-                </p>
-                <span className="inline-block w-3 h-3 bg-foreground"></span>
-              </div>
-            </div>
-          </div>
-
-          <div
-            className="flex flex-col sm:flex-row gap-6 justify-center items-center mb-12 animate-fade-in"
-            style={{ animationDelay: "0.7s" }}
-          >
-            <BrutalistButton
-              variant="primary"
-              size="lg"
-              asChild
-              aria-label="Navigate to my vibes page"
-              className="shadow-[6px_6px_0px_0px_rgba(38,38,38,1)] hover:shadow-[8px_8px_0px_0px_rgba(38,38,38,1)]"
-            >
-              <Link to="/vibes">See Other Vibes</Link>
+          <p className="mt-8 max-w-3xl text-xl md:text-2xl font-medium leading-relaxed">
+            I help marketing and sales teams build AI into everyday work and keep people accountable for the decisions that matter.
+          </p>
+          <div aria-label="Explore my work and ideas" className="mt-10 grid sm:grid-cols-3 gap-4 max-w-4xl">
+            <BrutalistButton variant="accent" size="lg" onClick={() => scrollToSection("case-studies")} className="w-full !bg-foreground !text-background !border-foreground hover:!bg-accent hover:!text-accent-foreground text-base !h-auto !min-h-14 !px-4 shadow-neo-sm">
+              Selected Work <Icon name="arrow-down" size={18} aria-hidden="true" />
+            </BrutalistButton>
+            <BrutalistButton variant="secondary" size="lg" onClick={() => scrollToSection("writing")} className="w-full !bg-background !text-foreground !border-foreground hover:!bg-foreground hover:!text-background text-base !h-auto !min-h-14 !px-4 shadow-neo-sm">
+              Thought Leadership <Icon name="arrow-down" size={18} aria-hidden="true" />
+            </BrutalistButton>
+            <BrutalistButton variant="secondary" size="lg" asChild className="w-full !bg-background !text-foreground !border-foreground hover:!bg-foreground hover:!text-background text-base !h-auto !min-h-14 !px-4 shadow-neo-sm">
+              <Link to="/media">Press &amp; Media <Icon name="chevron-right" size={18} aria-hidden="true" /></Link>
             </BrutalistButton>
           </div>
+          <div className="mt-10 border-t-2 border-foreground/30 pt-5 flex flex-wrap items-center justify-between gap-4 text-sm">
+            <p className="font-bold">Human-centered design is how. Go-to-market is where.</p>
+            <Link to="/vibes" className="inline-flex items-center gap-2 min-h-[44px] underline underline-offset-4 font-bold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground">Explore Vibes <Icon name="chevron-right" size={16} aria-hidden="true" /></Link>
+          </div>
         </div>
-
-        <button
-          onClick={() => scrollToSection("work")}
-          className="absolute bottom-8 animate-bounce focus:ring-4 focus:ring-accent focus:ring-offset-2 min-h-[44px] min-w-[44px] hover:scale-110 transition-transform"
-          aria-label="Scroll down to view my work"
-        >
-          <Icon name="arrow-down" size={32} className="text-foreground" />
-        </button>
-      </header>
+      </section>
 
       {/* As Seen In Press Bar */}
-      <section aria-label="Featured press mentions" className="bg-foreground py-6 border-y-8 border-accent">
+      <section aria-label="Featured press mentions" className="bg-foreground py-6 border-b-4 border-foreground">
         <div className="container mx-auto px-4">
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-8 md:gap-12">
             <span className="text-xs font-black uppercase tracking-widest text-background/60">As Seen In</span>
@@ -165,116 +121,49 @@ function HomePage() {
 
       {/* Work Section */}
       <main id="main-content">
-        <section id="work" className="py-16">
-          <div className="container mx-auto px-4">
-            <div className="text-center mb-16">
-              <h2 className="text-4xl md:text-6xl font-bold mb-6 text-foreground">ABOUT THIS SITE</h2>
-              <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
-                I'm learning to vibe code and this is one of my <em>vibes</em>. It's a personal portfolio where I'm
-                aiming for a Neo-Brutalist aesthetic, excellent performance, and usability. It's built entirely on
-                Lovable as of August 2025.
-              </p>
-            </div>
-
-            <div className="grid md:grid-cols-3 gap-8 mb-16">
-              <article className="border-4 border-foreground transform hover:scale-105 transition-transform duration-300 bg-card p-6">
-                <div className="text-accent mb-4" aria-hidden="true">
-                  <Icon name="briefcase" size={48} />
-                </div>
-                <h3 className="text-2xl font-bold mb-4">Experience</h3>
-                <p className="text-muted-foreground mb-4">
-                  Two decades of experience at the intersection of marketing, technology, and UX.
-                </p>
-                <BrutalistButton
-                  variant="secondary"
-                  className="w-full"
-                  onClick={() => scrollToSection("about")}
-                  aria-label="Navigate to background section"
-                >
-                  View Background →
-                </BrutalistButton>
-              </article>
-
-              <article className="border-4 border-foreground transform hover:scale-105 transition-transform duration-300 bg-card p-6">
-                <div className="text-accent mb-4" aria-hidden="true">
-                  <Icon name="chart" size={48} />
-                </div>
-                <h3 className="text-2xl font-bold mb-4">Case Studies</h3>
-                <p className="text-muted-foreground mb-4">
-                  Real projects and technology implementations for recognizable brands.
-                </p>
-                <BrutalistButton
-                  variant="primary"
-                  className="w-full"
-                  onClick={() => scrollToSection("case-studies")}
-                  aria-label="Navigate to case studies section"
-                >
-                  See Case Studies →
-                </BrutalistButton>
-              </article>
-
-              <article className="border-4 border-foreground transform hover:scale-105 transition-transform duration-300 bg-card p-6">
-                <div className="text-accent mb-4" aria-hidden="true">
-                  <Icon name="edit" size={48} />
-                </div>
-                <h3 className="text-2xl font-bold mb-4">Writing</h3>
-                <p className="text-muted-foreground mb-4">
-                  Insights and musings on artificial intelligence, marketing & content strategy, and user experience.
-                </p>
-                <BrutalistButton
-                  variant="secondary"
-                  className="w-full"
-                  onClick={() => scrollToSection("writing")}
-                  aria-label="Navigate to writing section"
-                >
-                  Read Articles →
-                </BrutalistButton>
-              </article>
-            </div>
-
-            <div className="text-center">
-              <h3 className="text-3xl font-bold mb-8 text-foreground">Highlights</h3>
-              <div className="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto">
-                <article className="bg-primary/10 p-6 border-4 border-foreground transform rotate-1 hover:rotate-0 transition-transform duration-300">
-                  <span
-                    className="inline-flex bg-accent text-accent-foreground px-3 py-1 text-sm font-semibold mb-3"
-                    aria-label="New highlight"
-                  >
-                    NEW
-                  </span>
-                  <h4 className="text-xl font-bold mb-2 text-foreground">8.6X ROI with WRITER</h4>
-                  <p className="text-muted-foreground mb-4">
-                    Led the platform discovery, roll out, and scale up of WRITER at Qualcomm Technologies.
-                  </p>
-                  <ExternalLink
-                    href="https://writer.com/blog/qualcomm-customer-story/"
-                    variant="primary"
-                    className="border-4 border-primary bg-transparent hover:bg-accent hover:text-accent-foreground hover:border-accent transition-all duration-150 font-bold text-sm px-4 py-2 focus:ring-2 focus:ring-focus-ring focus:ring-offset-2 min-h-[44px] inline-flex items-center gap-2 no-underline"
-                  >
-                    Read Case Study
-                  </ExternalLink>
-                </article>
-
-                <article className="bg-accent/10 p-6 border-4 border-foreground transform -rotate-1 hover:rotate-0 transition-transform duration-300">
-                  <span
-                    className="inline-flex border-2 border-foreground bg-card text-foreground px-3 py-1 text-sm font-semibold mb-3"
-                    aria-label="Featured highlight"
-                  >
-                    FEATURED
-                  </span>
-                  <h4 className="text-xl font-bold mb-2 text-foreground">The UX Flywheel</h4>
-                  <p className="text-muted-foreground mb-4">
-                    This is a user-centered alternative to the marketing funnel that I developed for Blink UX.
-                  </p>
-                  <ExternalLink
-                    href="https://www.youtube.com/watch?v=UYApYNEnaMM"
-                    variant="secondary"
-                    className="border-4 border-secondary bg-transparent hover:bg-accent hover:text-accent-foreground hover:border-accent transition-all duration-150 font-bold text-sm px-4 py-2 focus:ring-2 focus:ring-focus-ring focus:ring-offset-2 min-h-[44px] inline-flex items-center gap-2 no-underline"
-                  >
-                    Watch Presentation
-                  </ExternalLink>
-                </article>
+        <section id="work" aria-labelledby="proof-heading" className="py-14 md:py-20 bg-background">
+          <div className="max-w-6xl mx-auto px-5 md:px-8">
+            <div className="flex flex-wrap justify-between items-end gap-5 mb-10">
+              <div>
+                <p className="text-xs font-black tracking-[0.2em] uppercase mb-3">The work, in public</p>
+                <h2 id="proof-heading" className="text-3xl md:text-5xl font-black tracking-tight">Three ways to see it in action.</h2>
               </div>
+              <p className="text-sm text-muted-foreground max-w-xs">A rollout. A framework. A point of view.<br />Public stories you can explore and share.</p>
+            </div>
+            <div className="grid md:grid-cols-3 gap-6">
+              <article className="border-4 border-foreground bg-card flex flex-col shadow-neo-sm">
+                <div className="bg-foreground text-background p-6 min-h-40 flex flex-col justify-between">
+                  <p className="text-xs font-black tracking-widest uppercase text-primary">01 / Enterprise AI</p>
+                  <p className="text-6xl font-black tracking-tighter mt-4">8.6× <span className="text-xl">ROI</span></p>
+                </div>
+                <div className="p-6 flex flex-col flex-1">
+                  <h3 className="text-2xl font-black tracking-tight">The WRITER rollout</h3>
+                  <p className="mt-4 mb-6 text-muted-foreground leading-relaxed">Led the platform discovery, roll out, and scale up of WRITER at Qualcomm Technologies.</p>
+                  <ExternalLink href="https://writer.com/blog/qualcomm-customer-story/" variant="default" className="mt-auto self-start border-b-2 border-accent pb-1 min-h-[44px] no-underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-focus-ring focus-visible:outline-offset-4">Read Case Study</ExternalLink>
+                </div>
+              </article>
+              <article className="border-4 border-foreground bg-card flex flex-col shadow-neo-sm">
+                <div className="bg-primary text-primary-foreground p-6 min-h-40 flex flex-col justify-between">
+                  <p className="text-xs font-black tracking-widest uppercase">02 / Human-centered design</p>
+                  <div aria-hidden="true" className="flex items-center gap-3 mt-4 text-xl font-black"><span className="border-4 border-foreground rounded-full h-16 w-16 flex items-center justify-center">UX</span><span className="text-4xl">↔</span><span>Growth</span></div>
+                </div>
+                <div className="p-6 flex flex-col flex-1">
+                  <h3 className="text-2xl font-black tracking-tight">{uxFlywheel?.title}</h3>
+                  <p className="mt-4 mb-6 text-muted-foreground leading-relaxed">This is a user-centered alternative to the marketing funnel that I developed for Blink UX.</p>
+                  <ExternalLink href={uxFlywheel?.videoUrl} variant="default" className="mt-auto self-start border-b-2 border-accent pb-1 min-h-[44px] no-underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-focus-ring focus-visible:outline-offset-4">Watch Presentation</ExternalLink>
+                </div>
+              </article>
+              <article className="border-4 border-foreground bg-card flex flex-col shadow-neo-sm">
+                <div className="bg-foreground text-background p-6 min-h-40 flex flex-col justify-between">
+                  <p className="text-xs font-black tracking-widest uppercase text-primary">03 / In conversation</p>
+                  <p className="text-4xl font-black tracking-tight mt-4">{drumInterview?.publication}</p>
+                </div>
+                <div className="p-6 flex flex-col flex-1">
+                  <h3 className="text-2xl font-black tracking-tight">{drumInterview?.title}</h3>
+                  <p className="mt-4 mb-6 text-muted-foreground leading-relaxed">My interview with The Drum on AI and productive friction.</p>
+                  <ExternalLink href={drumInterview?.url} variant="default" className="mt-auto self-start border-b-2 border-accent pb-1 min-h-[44px] no-underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-focus-ring focus-visible:outline-offset-4">Read Interview</ExternalLink>
+                </div>
+              </article>
             </div>
           </div>
         </section>
@@ -316,6 +205,208 @@ function HomePage() {
             ></div>
           </div>
         </div>
+
+        {/* Case Studies Section */}
+        <section id="case-studies" tabIndex={-1} aria-label="Selected work case studies" className="py-16 scroll-mt-6 focus:outline-none">
+          <div className="container mx-auto px-4">
+            <div className="text-center mb-16">
+              <h2 className="text-5xl md:text-7xl font-bold mb-6 text-foreground">CASE STUDIES</h2>
+              <p className="text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed">
+                These are a few successful technology projects and my client collaborators. Click in for more details
+                about my contributions. If you're more interested in some eye candy then check out these{" "}
+                <a href="/design-case-studies" className="text-primary-text hover:text-accent underline">
+                  design case studies
+                </a>
+                .
+              </p>
+            </div>
+
+            {/* Performance-optimized case study cards */}
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
+              <CaseStudyCard
+                title="SUMO LOGIC"
+                tag="Craft CMS"
+                client="Suku Krishnaraj, Chief Marketing Officer"
+                description="During a stint as Engineering Director at Blink, I led the pitch that won this website redesign project. The brand work was done by Tolleson."
+                details="This project included foundational user research and a few rounds of evaluative testing as we determined the best messaging and information architecture for three very technical types of users: Security Officers, DevOps Managers, and Cloud Architects. While my primary role was technical lead, I also advised the project team (mostly product designers) on web design best practices. Near the end of the project, Sumo Logic requested a change — localization into Japanese."
+                contributions={[
+                  "Project estimation",
+                  "Product requirements",
+                  "Platform recommendations",
+                  "Implementation management",
+                  "QA testing",
+                  "Web strategy",
+                ]}
+                logoSrc="/lovable-uploads/d1bb2915-782f-4b5a-b60b-08b9094dcdc1.png"
+                logoAlt="Sumo Logic logo"
+                cardIndex={0}
+              />
+
+              <CaseStudyCard
+                title="ELASTIC"
+                tag="WordPress"
+                client="Elyse Phillips, VP Marketing"
+                description="I led project that established the Elasticsearch brand and launched the commercial product."
+                details="In collaboration with the founding team, Digital Telepathy designed two websites. elasticsearch.com was launched to support the new commercial product and elasticsearch.org was updated to reflect the growing capabilities of the open-source project. Another agency (UpTrending) handled the heavy-lifting of the build, but I managed content entry and quality assurance testing. As an early-stage startup, Elasticsearch moved quickly to add new features. The company made strategic acquisitions including Logstash, Kibana, and Beats. They integrated these products and introduced the ELK stack. Then added Marvel, an observability platform."
+                contributions={[
+                  "Brand establishment for Elasticsearch",
+                  "Commercial product launch strategy",
+                  "Website design collaboration (elasticsearch.com)",
+                  "Website update management (elasticsearch.org)",
+                  "Content entry management",
+                  "Quality assurance testing",
+                  "Product integration strategy for acquisitions",
+                ]}
+                logoSrc="/lovable-uploads/26b28675-053b-424c-ad22-a082f58d3937.png"
+                logoAlt="Elastic logo"
+                cardIndex={1}
+              />
+
+              <CaseStudyCard
+                title="AMAZON"
+                tag="LEGO (Proprietary)"
+                client="Andrew Meyers, Sr. Product Manager"
+                description="I was part of a small team that overhauled sell.amazon.com to streamline several ingress points to becoming a seller on Amazon."
+                details="This project was informed by foundational user research and iterative evaluative testing during the design. The site is built on a proprietary drag-and-drop CMS called 'LEGO.' While I cannot disclose the specific metrics, I am happy to report that the conversion rate we achieved was triple the benchmark."
+                contributions={[
+                  "Competitive analysis",
+                  "Content strategy & copywriting",
+                  "Product requirements",
+                  "Backlog management",
+                  "Scrum master",
+                  "Content entry via CMS",
+                  "Quality assurance testing",
+                ]}
+                logoSrc="/lovable-uploads/fcdc8d21-8816-48fb-ac54-3140bf151296.png"
+                logoAlt="Amazon logo"
+                cardIndex={2}
+              />
+
+              <CaseStudyCard
+                title="PIVOTAL"
+                tag="Proprietary"
+                client="Michelle Kerr, VP of Marketing"
+                description="I led this project which expanded on the core brand assets (logos, color, and type) to create a comprehensive visual design system."
+                details="Pivotal was born from a grab bag of EMC and VMware acquisitions including Cetas, Cloud Foundry, GemFire, GreenPlum, SpringSource, and Pivotal Labs. The company was spun out of EMC/VMware with a $105 million investment from GE. The project included a corporate website, a huge collection of icons and illustrations, plus guidelines for creating custom marketecture diagrams that are essential to technical sales."
+                contributions={[
+                  "Visual design system expansion",
+                  "Corporate website design",
+                  "Icon and illustration collection",
+                  "Marketecture diagram guidelines",
+                  "Brand asset coordination",
+                  "Technical sales enablement materials",
+                ]}
+                logoSrc="/lovable-uploads/f09455ec-ba6d-44e8-bf98-5b6023cd43fd.png"
+                logoAlt="Pivotal logo"
+                cardIndex={3}
+              />
+
+              <CaseStudyCard
+                title="HP"
+                tag="iOS & Android"
+                client="Shawn Piper, Senior Experience Design Manager"
+                description="This project overhauled the mobile app that controls modern HP printers and conceived how HP's new subscription business model would be communicated."
+                details="A six-person team at Blink worked with more than 20 stakeholders at HP to research and design an app experience to serve three primary personas: Individual at home/work, Small business owners, and IT administrators. As a follow-up to the app redesign, Blink conceived how HP's new subscription business model would be communicated on its storefront website."
+                contributions={[
+                  "Value proposition clarity",
+                  "Setup instructions design",
+                  "Product commands interface",
+                  "Content strategy for subscription model",
+                  "Copywriting for concept website",
+                  "eCommerce store consolidation strategy",
+                ]}
+                logoSrc="/lovable-uploads/5c60a0c9-273d-43a9-a4e6-226e8538a08c.png"
+                logoAlt="HP logo"
+                cardIndex={4}
+              />
+
+              <CaseStudyCard
+                title="NEW RELIC"
+                tag="Prismic"
+                client="Raf Alenda, Vice President - Online & Brand Marketing"
+                description="New Relic was a long-standing client of Digital Telepathy. I got involved with several key initiatives during their growth phase, focusing on product launches, content strategy pivots, and campaign optimization."
+                details="I helped with several key initiatives during their growth phase, focusing on product launches, content strategy pivots, and campaign optimization."
+                contributions={[
+                  "Product launch: Synthetics",
+                  "Pivot to enterprise content strategy - Solutions by Industry",
+                  "Pivot to enterprise content strategy - Solutions by Use Case",
+                  "Landing page optimization for 'Data Nerd' campaign",
+                  "Nurture program built on in-product events (using Intercom)",
+                  "FutureStack 2014, 2015",
+                ]}
+                logoSrc="/lovable-uploads/6cbd7f55-af1e-4682-aaf1-58ae638c0c99.png"
+                logoAlt="New Relic logo"
+                cardIndex={5}
+              />
+            </div>
+
+            {/* Testimonials */}
+            <div className="mt-20">
+              <div className="text-center mb-12">
+                <h3 className="text-3xl font-bold text-foreground mb-4">KIND WORDS FROM GREAT HUMANS</h3>
+                <p className="text-xl text-muted-foreground">
+                  <em>"Let strangers tell your story. It sounds better that way."</em> — ChatGPT
+                </p>
+              </div>
+              <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+                <div className="border-4 border-foreground bg-card p-6">
+                  <blockquote className="text-lg italic text-muted-foreground mb-6">
+                    "Brent brings a great mix of strategy and execution to our company's account. Like most fast-moving
+                    start-ups, we juggle needing great content along with 'big picture' thinking. Brent consistently
+                    manages the day-to-day while continuing to bring new, fresh ideas to our marketing strategy."
+                  </blockquote>
+                  <div className="text-right">
+                    <p className="font-bold text-foreground">Elyse Phillips</p>
+                    <p className="text-sm text-muted-foreground">VP of Marketing, Elastic</p>
+                  </div>
+                </div>
+
+                <div className="border-4 border-foreground bg-card p-6">
+                  <blockquote className="text-lg italic text-muted-foreground mb-6">
+                    "Brent Summers is one of the smartest people I have ever had the pleasure to collaborate with. His
+                    attention to detail and care for the end user comes through in everything he does. Brent and his
+                    team helped us create a beautiful Web experience that eclipsed the previous site in every facet.
+                    From design to conversion, it was a revelation."
+                  </blockquote>
+                  <div className="text-right">
+                    <p className="font-bold text-foreground">Michael Weir</p>
+                    <p className="text-sm text-muted-foreground">Sr. Director of Marketing, Pivotal</p>
+                  </div>
+                </div>
+
+                <div className="border-4 border-foreground bg-card p-6">
+                  <blockquote className="text-lg italic text-muted-foreground mb-6">
+                    "Brent is hands down the best manager I've had. He takes the time to understand you as a person so
+                    he can advocate for your growth in a way that aligns with company goals. He shares his expertise
+                    while being open to new ways of doing things. He's detail and process-orientated but leaves room for
+                    creativity. He's an excellent mentor, collaborator, and leader. My confidence as a marketer has
+                    grown 10x since he stepped in to lead the team."
+                  </blockquote>
+                  <div className="text-right">
+                    <p className="font-bold text-foreground">Taylor Odgers</p>
+                    <p className="text-sm text-muted-foreground">Marketing Lead, Metalab</p>
+                  </div>
+                </div>
+
+                <div className="border-4 border-foreground bg-card p-6">
+                  <blockquote className="text-lg italic text-muted-foreground mb-6">
+                    "I had the immense good fortune to report to Brent on the marketing team at Blink UX. Though we have
+                    both moved on to other organizations, I am lucky to continue to call on him for counsel and
+                    mentorship. Brent is strategic, ambitious, and smart. He brings a degree of rigor and grit to his
+                    work that I am constantly trying to emulate. In addition to the high quality of the work he produces
+                    directly, he is a champion of true collaboration and professional growth. When I reported to Brent,
+                    I felt empowered to do my most bold and creative work, confident that he had my back in ways big and
+                    small. Any team would be lucky to have him."
+                  </blockquote>
+                  <div className="text-right">
+                    <p className="font-bold text-foreground">Sara Keats</p>
+                    <p className="text-sm text-muted-foreground">Marketing Manager, Blink</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
 
         {/* About Section */}
         <section id="about" className="py-16 bg-muted/20">
@@ -558,7 +649,7 @@ function HomePage() {
         </div>
 
         {/* Writing Section */}
-        <section id="writing" className="py-16">
+        <section id="writing" tabIndex={-1} aria-label="Thought leadership" className="py-16 scroll-mt-6 focus:outline-none">
           <div className="container mx-auto px-4">
             <div className="text-center mb-16">
               <h2 className="text-5xl md:text-7xl font-bold mb-6 text-foreground">THOUGHT LEADERSHIP</h2>
@@ -678,207 +769,7 @@ function HomePage() {
           </div>
         </div>
 
-        {/* Case Studies Section */}
-        <section id="case-studies" className="py-16">
-          <div className="container mx-auto px-4">
-            <div className="text-center mb-16">
-              <h2 className="text-5xl md:text-7xl font-bold mb-6 text-foreground">CASE STUDIES</h2>
-              <p className="text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed">
-                These are a few successful technology projects and my client collaborators. Click in for more details
-                about my contributions. If you're more interested in some eye candy then check out these{" "}
-                <a href="/design-case-studies" className="text-primary-text hover:text-accent underline">
-                  design case studies
-                </a>
-                .
-              </p>
-            </div>
 
-            {/* Performance-optimized case study cards */}
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
-              <CaseStudyCard
-                title="SUMO LOGIC"
-                tag="Craft CMS"
-                client="Suku Krishnaraj, Chief Marketing Officer"
-                description="During a stint as Engineering Director at Blink, I led the pitch that won this website redesign project. The brand work was done by Tolleson."
-                details="This project included foundational user research and a few rounds of evaluative testing as we determined the best messaging and information architecture for three very technical types of users: Security Officers, DevOps Managers, and Cloud Architects. While my primary role was technical lead, I also advised the project team (mostly product designers) on web design best practices. Near the end of the project, Sumo Logic requested a change — localization into Japanese."
-                contributions={[
-                  "Project estimation",
-                  "Product requirements",
-                  "Platform recommendations",
-                  "Implementation management",
-                  "QA testing",
-                  "Web strategy",
-                ]}
-                logoSrc="/lovable-uploads/d1bb2915-782f-4b5a-b60b-08b9094dcdc1.png"
-                logoAlt="Sumo Logic logo"
-                cardIndex={0}
-              />
-
-              <CaseStudyCard
-                title="ELASTIC"
-                tag="WordPress"
-                client="Elyse Phillips, VP Marketing"
-                description="I led project that established the Elasticsearch brand and launched the commercial product."
-                details="In collaboration with the founding team, Digital Telepathy designed two websites. elasticsearch.com was launched to support the new commercial product and elasticsearch.org was updated to reflect the growing capabilities of the open-source project. Another agency (UpTrending) handled the heavy-lifting of the build, but I managed content entry and quality assurance testing. As an early-stage startup, Elasticsearch moved quickly to add new features. The company made strategic acquisitions including Logstash, Kibana, and Beats. They integrated these products and introduced the ELK stack. Then added Marvel, an observability platform."
-                contributions={[
-                  "Brand establishment for Elasticsearch",
-                  "Commercial product launch strategy",
-                  "Website design collaboration (elasticsearch.com)",
-                  "Website update management (elasticsearch.org)",
-                  "Content entry management",
-                  "Quality assurance testing",
-                  "Product integration strategy for acquisitions",
-                ]}
-                logoSrc="/lovable-uploads/26b28675-053b-424c-ad22-a082f58d3937.png"
-                logoAlt="Elastic logo"
-                cardIndex={1}
-              />
-
-              <CaseStudyCard
-                title="AMAZON"
-                tag="LEGO (Proprietary)"
-                client="Andrew Meyers, Sr. Product Manager"
-                description="I was part of a small team that overhauled sell.amazon.com to streamline several ingress points to becoming a seller on Amazon."
-                details="This project was informed by foundational user research and iterative evaluative testing during the design. The site is built on a proprietary drag-and-drop CMS called 'LEGO.' While I cannot disclose the specific metrics, I am happy to report that the conversion rate we achieved was triple the benchmark."
-                contributions={[
-                  "Competitive analysis",
-                  "Content strategy & copywriting",
-                  "Product requirements",
-                  "Backlog management",
-                  "Scrum master",
-                  "Content entry via CMS",
-                  "Quality assurance testing",
-                ]}
-                logoSrc="/lovable-uploads/fcdc8d21-8816-48fb-ac54-3140bf151296.png"
-                logoAlt="Amazon logo"
-                cardIndex={2}
-              />
-
-              <CaseStudyCard
-                title="PIVOTAL"
-                tag="Proprietary"
-                client="Michelle Kerr, VP of Marketing"
-                description="I led this project which expanded on the core brand assets (logos, color, and type) to create a comprehensive visual design system."
-                details="Pivotal was born from a grab bag of EMC and VMware acquisitions including Cetas, Cloud Foundry, GemFire, GreenPlum, SpringSource, and Pivotal Labs. The company was spun out of EMC/VMware with a $105 million investment from GE. The project included a corporate website, a huge collection of icons and illustrations, plus guidelines for creating custom marketecture diagrams that are essential to technical sales."
-                contributions={[
-                  "Visual design system expansion",
-                  "Corporate website design",
-                  "Icon and illustration collection",
-                  "Marketecture diagram guidelines",
-                  "Brand asset coordination",
-                  "Technical sales enablement materials",
-                ]}
-                logoSrc="/lovable-uploads/f09455ec-ba6d-44e8-bf98-5b6023cd43fd.png"
-                logoAlt="Pivotal logo"
-                cardIndex={3}
-              />
-
-              <CaseStudyCard
-                title="HP"
-                tag="iOS & Android"
-                client="Shawn Piper, Senior Experience Design Manager"
-                description="This project overhauled the mobile app that controls modern HP printers and conceived how HP's new subscription business model would be communicated."
-                details="A six-person team at Blink worked with more than 20 stakeholders at HP to research and design an app experience to serve three primary personas: Individual at home/work, Small business owners, and IT administrators. As a follow-up to the app redesign, Blink conceived how HP's new subscription business model would be communicated on its storefront website."
-                contributions={[
-                  "Value proposition clarity",
-                  "Setup instructions design",
-                  "Product commands interface",
-                  "Content strategy for subscription model",
-                  "Copywriting for concept website",
-                  "eCommerce store consolidation strategy",
-                ]}
-                logoSrc="/lovable-uploads/5c60a0c9-273d-43a9-a4e6-226e8538a08c.png"
-                logoAlt="HP logo"
-                cardIndex={4}
-              />
-
-              <CaseStudyCard
-                title="NEW RELIC"
-                tag="Prismic"
-                client="Raf Alenda, Vice President - Online & Brand Marketing"
-                description="New Relic was a long-standing client of Digital Telepathy. I got involved with several key initiatives during their growth phase, focusing on product launches, content strategy pivots, and campaign optimization."
-                details="I helped with several key initiatives during their growth phase, focusing on product launches, content strategy pivots, and campaign optimization."
-                contributions={[
-                  "Product launch: Synthetics",
-                  "Pivot to enterprise content strategy - Solutions by Industry",
-                  "Pivot to enterprise content strategy - Solutions by Use Case",
-                  "Landing page optimization for 'Data Nerd' campaign",
-                  "Nurture program built on in-product events (using Intercom)",
-                  "FutureStack 2014, 2015",
-                ]}
-                logoSrc="/lovable-uploads/6cbd7f55-af1e-4682-aaf1-58ae638c0c99.png"
-                logoAlt="New Relic logo"
-                cardIndex={5}
-              />
-            </div>
-
-            {/* Testimonials */}
-            <div className="mt-20">
-              <div className="text-center mb-12">
-                <h3 className="text-3xl font-bold text-foreground mb-4">KIND WORDS FROM GREAT HUMANS</h3>
-                <p className="text-xl text-muted-foreground">
-                  <em>"Let strangers tell your story. It sounds better that way."</em> — ChatGPT
-                </p>
-              </div>
-              <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
-                <div className="border-4 border-foreground bg-card p-6">
-                  <blockquote className="text-lg italic text-muted-foreground mb-6">
-                    "Brent brings a great mix of strategy and execution to our company's account. Like most fast-moving
-                    start-ups, we juggle needing great content along with 'big picture' thinking. Brent consistently
-                    manages the day-to-day while continuing to bring new, fresh ideas to our marketing strategy."
-                  </blockquote>
-                  <div className="text-right">
-                    <p className="font-bold text-foreground">Elyse Phillips</p>
-                    <p className="text-sm text-muted-foreground">VP of Marketing, Elastic</p>
-                  </div>
-                </div>
-
-                <div className="border-4 border-foreground bg-card p-6">
-                  <blockquote className="text-lg italic text-muted-foreground mb-6">
-                    "Brent Summers is one of the smartest people I have ever had the pleasure to collaborate with. His
-                    attention to detail and care for the end user comes through in everything he does. Brent and his
-                    team helped us create a beautiful Web experience that eclipsed the previous site in every facet.
-                    From design to conversion, it was a revelation."
-                  </blockquote>
-                  <div className="text-right">
-                    <p className="font-bold text-foreground">Michael Weir</p>
-                    <p className="text-sm text-muted-foreground">Sr. Director of Marketing, Pivotal</p>
-                  </div>
-                </div>
-
-                <div className="border-4 border-foreground bg-card p-6">
-                  <blockquote className="text-lg italic text-muted-foreground mb-6">
-                    "Brent is hands down the best manager I've had. He takes the time to understand you as a person so
-                    he can advocate for your growth in a way that aligns with company goals. He shares his expertise
-                    while being open to new ways of doing things. He's detail and process-orientated but leaves room for
-                    creativity. He's an excellent mentor, collaborator, and leader. My confidence as a marketer has
-                    grown 10x since he stepped in to lead the team."
-                  </blockquote>
-                  <div className="text-right">
-                    <p className="font-bold text-foreground">Taylor Odgers</p>
-                    <p className="text-sm text-muted-foreground">Marketing Lead, Metalab</p>
-                  </div>
-                </div>
-
-                <div className="border-4 border-foreground bg-card p-6">
-                  <blockquote className="text-lg italic text-muted-foreground mb-6">
-                    "I had the immense good fortune to report to Brent on the marketing team at Blink UX. Though we have
-                    both moved on to other organizations, I am lucky to continue to call on him for counsel and
-                    mentorship. Brent is strategic, ambitious, and smart. He brings a degree of rigor and grit to his
-                    work that I am constantly trying to emulate. In addition to the high quality of the work he produces
-                    directly, he is a champion of true collaboration and professional growth. When I reported to Brent,
-                    I felt empowered to do my most bold and creative work, confident that he had my back in ways big and
-                    small. Any team would be lucky to have him."
-                  </blockquote>
-                  <div className="text-right">
-                    <p className="font-bold text-foreground">Sara Keats</p>
-                    <p className="text-sm text-muted-foreground">Marketing Manager, Blink</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
       </main>
     </div>
   );

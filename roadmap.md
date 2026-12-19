@@ -13,3 +13,8 @@
 - [x] Add the Sep 2026 Digital Design Day entry with the uploaded photo, venue, and program link.
 - [x] Show a Host badge on the card, matching the existing Moderator badge.
 - [x] Verify the badge and the new card in the preview.
+
+# Homepage refinement
+- [x] Reframe the opening with the supplied human-centered AI copy and three prominent destinations.
+- [x] Feature WRITER, the UX Flywheel, and The Drum directly below the opening; put case studies ahead of biography.
+- [x] Keep Vibes discoverable, preserve the menu/footer, and verify desktop/mobile navigation.
