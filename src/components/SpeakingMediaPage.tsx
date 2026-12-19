@@ -16,7 +16,7 @@ export default function SpeakingMediaPage() {
         canonicalUrl="/archive"
       />
 
-      <main id="main-content" className="container mx-auto px-3 sm:px-4 md:px-6 py-8 sm:py-12 lg:py-20">
+      <div className="container mx-auto px-3 sm:px-4 md:px-6 py-8 sm:py-12 lg:py-20">
         {/* Hero Section - Neo-Brutalist */}
         <header className="text-center mb-8 sm:mb-12">
           <h1 className="text-4xl sm:text-5xl md:text-8xl font-black tracking-tight mb-4 sm:mb-6 md:mb-8 text-foreground transform hover:skew-x-1 transition-transform duration-300">
@@ -29,7 +29,7 @@ export default function SpeakingMediaPage() {
 
         {/* Thought Leadership Feed */}
         <ThoughtLeadershipFeed topicFilter={topicFilter} />
-      </main>
+      </div>
     </div>
   );
 }

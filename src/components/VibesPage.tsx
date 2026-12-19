@@ -59,7 +59,7 @@ export default function VibesPage() {
         canonicalUrl="/vibes"
       />
 
-      <main className="min-h-screen bg-background">
+      <div className="min-h-screen bg-background">
         {/* Hero Section */}
         <section className="bg-primary py-16 md:py-24 border-b-4 border-foreground">
           <div className="container mx-auto px-4">
@@ -126,7 +126,7 @@ export default function VibesPage() {
             </div>
           </div>
         </section>
-      </main>
+      </div>
     </>
   );
 }

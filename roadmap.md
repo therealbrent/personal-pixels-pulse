@@ -25,3 +25,8 @@
 - [x] Replace heavy ornamental bands with thin rules and small, sparse shapes.
 - [x] Add subtle scroll-driven movement and respect reduced-motion preferences.
 - [x] Verify all separators and unchanged content on desktop/mobile.
+
+# Shared site navigation refinement
+- [x] Refine the header and footer with clear type hierarchy and restrained geometric accents.
+- [x] Make the menu easy to discover and navigate with mouse, touch, and keyboard.
+- [x] Use the same shared frame on all pages, including /v2, and verify desktop/mobile behavior.

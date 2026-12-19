@@ -52,16 +52,6 @@ const principlesData = [
   }
 ];
 
-// Skip to content link component
-const SkipToContent: React.FC = () => (
-  <a 
-    href="#main-content" 
-    className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 bg-primary text-primary-foreground px-4 py-2 z-50 border-4 border-foreground"
-  >
-    Skip to main content
-  </a>
-);
-
 // Hero section component with aggressive Neo-brutalist design
 const HeroSection: React.FC = () => (
   <section className="min-h-[80vh] flex flex-col justify-center items-center px-4 bg-foreground relative overflow-hidden">
@@ -560,14 +550,13 @@ const LeadershipPage: React.FC = () => {
         canonicalUrl="/leadership"
       />
       
-      <SkipToContent />
       
-      <main id="main-content">
+      <div>
         <HeroSection />
         <BridgeConstructionSection />
         <ManifestoSection />
         <ContactSection />
-      </main>
+      </div>
     </div>
   );
 };

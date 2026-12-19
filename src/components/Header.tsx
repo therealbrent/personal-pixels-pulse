@@ -1,52 +1,18 @@
 import { Link } from 'react-router-dom';
+import { FileText } from 'lucide-react';
 
 export default function Header() {
   return (
-    <header className="sticky top-0 z-50 bg-background shadow-neo-md w-full border-b-[6px] border-foreground relative overflow-hidden" role="banner" aria-label="Site header">
-      {/* Skip to content link for accessibility */}
-      <a 
-        href="#main-content" 
-        className="skip-to-content"
-        aria-label="Skip to main content"
-      >
-        Skip to main content
-      </a>
-
-      {/* Geometric brutalist accents */}
-      <div className="absolute inset-0 pointer-events-none overflow-hidden" aria-hidden="true">
-        {/* Hot Pink square - top left */}
-        <div 
-          className="absolute top-3 left-[140px] w-6 h-6 bg-accent border-2 border-foreground rotate-45 opacity-70 animate-[pulse_13s_ease-in-out_infinite]"
-        />
-        {/* Mustard triangle - top right */}
-        <div 
-          className="absolute top-4 right-[180px] w-0 h-0 border-l-[12px] border-l-transparent border-r-[12px] border-r-transparent border-b-[20px] border-b-primary opacity-60 animate-[pulse_13s_ease-in-out_infinite_3s]"
-        />
-        {/* Small Onyx square - left side */}
-        <div 
-          className="absolute bottom-3 left-8 w-4 h-4 border-2 border-foreground -rotate-12 opacity-40"
-        />
-      </div>
-
-      <nav className="w-full relative z-10" role="navigation" aria-label="Main navigation">
-        <div className="flex items-center justify-between h-20 px-4 max-w-7xl mx-auto">
-          {/* Left: BRENT SUMMERS with geometric hover effect */}
-          <div className="flex items-center gap-4 relative group">
-            <Link 
-              to="/" 
-              className="text-2xl md:text-3xl font-black text-foreground hover:text-primary transition-all duration-300 focus:ring-4 focus:ring-focus-ring focus:ring-offset-4 min-h-[44px] flex items-center relative"
-              aria-label="Navigate to home page"
-            >
-              BRENT SUMMERS
-              {/* Hover accent - appears on brand hover */}
-              <div 
-                className="absolute -bottom-1 -left-2 w-6 h-6 bg-primary border-2 border-foreground rotate-45 opacity-0 group-hover:opacity-80 transition-all duration-300 -z-10"
-                aria-hidden="true"
-              />
-            </Link>
-          </div>
-
-        </div>
+    <header className="relative z-40 w-full border-b-4 border-foreground bg-background" aria-label="Site header">
+      <a href="#main-content" className="skip-to-content">Skip to main content</a>
+      <nav className="mx-auto flex min-h-20 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8" aria-label="Main navigation">
+        <Link to="/" aria-label="Navigate to home page" className="group relative justify-start gap-3 text-foreground no-underline">
+          <span aria-hidden="true" className="h-3 w-3 shrink-0 rotate-45 border-2 border-foreground bg-primary motion-safe:transition-transform motion-safe:group-hover:rotate-90" />
+          <span className="text-lg font-black leading-none tracking-[-0.05em] sm:text-2xl">BRENT SUMMERS<span aria-hidden="true" className="text-accent">.</span></span>
+        </Link>
+        <a href="/llms.txt" className="gap-2 border-2 border-foreground px-3 py-2 text-xs font-bold tracking-wide text-foreground no-underline transition-colors hover:bg-primary sm:px-4 sm:text-sm">
+          <FileText className="h-4 w-4" aria-hidden="true" />LLMs.txt
+        </a>
       </nav>
     </header>
   );

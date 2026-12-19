@@ -4,8 +4,7 @@ import { Icon } from "./components/ui/icon";
 import { BrutalistButton } from "./components/ui/BrutalistButton";
 import { ExternalLink } from "./components/ui/ExternalLink";
 import { MediaCard } from "./components/ui/MediaCard";
-import Header from "./components/Header";
-import Footer from "./components/Footer";
+import SiteLayout from "./components/SiteLayout";
 import {
   SpeakingMediaPage,
   DesignCaseStudiesPage,
@@ -28,11 +27,7 @@ import V2ContactPage from "./components/v2/V2ContactPage";
 import { LazyImage } from "./components/LazyImage";
 import SEO from "./components/SEO";
 import { thoughtLeadershipData } from "./data/thoughtLeadership";
-import { CommandPalette } from "./components/CommandPalette";
-import { AmbientContextBar } from "./components/AmbientContextBar";
-import { CommandFAB } from "./components/CommandFAB";
-import { useKeyboardShortcut } from "./hooks/useKeyboardShortcut";
-import { useCommandPaletteSound } from "./hooks/useCommandPaletteSound";
+
 
 interface CaseStudyCardProps {
   title: string;
@@ -116,7 +111,7 @@ function HomePage() {
       </section>
 
       {/* Work Section */}
-      <main id="main-content">
+      <div>
         <section id="work" aria-labelledby="proof-heading" className="py-14 md:py-20 bg-background">
           <div className="max-w-6xl mx-auto px-5 md:px-8">
             <div className="flex flex-wrap justify-between items-end gap-5 mb-10">
@@ -657,7 +652,7 @@ function HomePage() {
 
         <HomeOrnament variant={2} />
 
-      </main>
+      </div>
     </div>
   );
 }
@@ -674,28 +669,11 @@ function ScrollToTop() {
 }
 
 function AppContent() {
-  const [isCommandPaletteOpen, setIsCommandPaletteOpen] = useState(false);
-  const { playOpen } = useCommandPaletteSound();
-  const { pathname } = useLocation();
-  const isV2 = pathname === "/v2" || pathname.startsWith("/v2/");
-
-  const openCommandPalette = () => {
-    playOpen();
-    setIsCommandPaletteOpen(true);
-  };
-
-  // ⌘K / Ctrl+K shortcut
-  useKeyboardShortcut("k", openCommandPalette, { ctrl: true, meta: true });
-
   return (
     <>
       <ScrollToTop />
-      <div className="min-h-screen flex flex-col w-full bg-background">
-        {!isV2 && <Header />}
-        {!isV2 && <CommandFAB onOpenCommandPalette={openCommandPalette} />}
-        {!isV2 && <AmbientContextBar onOpenCommandPalette={openCommandPalette} />}
-        <main id="main-content" className="flex-1">
-          <Routes>
+      <Routes>
+        <Route element={<SiteLayout />}>
             <Route path="/" element={<HomePage />} />
             <Route path="/media" element={<MediaPage />} />
             <Route path="/archive" element={<SpeakingMediaPage />} />
@@ -714,11 +692,8 @@ function AppContent() {
             <Route path="/v2/speaking" element={<V2SpeakingPage />} />
             <Route path="/v2/about" element={<V2AboutPage />} />
             <Route path="/v2/contact" element={<V2ContactPage />} />
-          </Routes>
-        </main>
-        {!isV2 && <Footer />}
-      </div>
-      <CommandPalette isOpen={isCommandPaletteOpen} onClose={() => setIsCommandPaletteOpen(false)} />
+        </Route>
+      </Routes>
     </>
   );
 }

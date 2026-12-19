@@ -283,7 +283,7 @@ export default function HomeV2Page() {
       {/* ═══════════════════════════════════════════════════════════════════
           MAIN CONTENT
       ═══════════════════════════════════════════════════════════════════ */}
-      <main id="main-content">
+      <div>
 
         {/* ── ABOUT THIS SITE ─────────────────────────────────────────────── */}
         <section id="work" className="py-16" style={{ background: '#FAF9F7' }}>
@@ -633,7 +633,7 @@ export default function HomeV2Page() {
             </p>
           </div>
         </section>
-      </main>
+      </div>
     </div>
   );
 }

@@ -157,7 +157,7 @@ export default function DesignCaseStudiesPage() {
       </header>
 
       {/* Main Content */}
-      <main id="main-content" className="py-12 md:py-20">
+      <div className="py-12 md:py-20">
         <div className="container mx-auto px-4 max-w-7xl">
           
           {/* The Storyteller - Digital Telepathy */}
@@ -456,7 +456,7 @@ export default function DesignCaseStudiesPage() {
 
           {/* Back to Home */}
         </div>
-      </main>
+      </div>
       </div>
     </div>
   );

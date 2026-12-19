@@ -47,7 +47,7 @@ export default function MediaPage() {
         canonicalUrl="/media"
       />
 
-      <main id="main-content" className="container mx-auto px-3 sm:px-4 md:px-6 py-8 sm:py-12 lg:py-20">
+      <div className="container mx-auto px-3 sm:px-4 md:px-6 py-8 sm:py-12 lg:py-20">
         {/* ============================================================ */}
         {/* HERO — Executive positioning / POV manifesto                  */}
         {/* ============================================================ */}
@@ -276,7 +276,7 @@ export default function MediaPage() {
             </div>
           </div>
         </section>
-      </main>
+      </div>
     </div>
   );
 }

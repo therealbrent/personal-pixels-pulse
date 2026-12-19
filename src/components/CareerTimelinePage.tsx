@@ -14,7 +14,7 @@ export default function CareerTimelinePage() {
         canonicalUrl="/career"
       />
 
-      <main className="min-h-screen bg-background">
+      <div className="min-h-screen bg-background">
         <div className="mx-auto max-w-6xl px-5 py-12 sm:px-8 sm:py-16 lg:px-12 lg:py-24">
           {/* Page Header */}
           <header className="mb-16 border-b-4 border-foreground pb-12 lg:mb-24 lg:pb-16">
@@ -36,7 +36,7 @@ export default function CareerTimelinePage() {
             </section>
           </ErrorBoundary>
         </div>
-      </main>
+      </div>
     </>
   );
 }
