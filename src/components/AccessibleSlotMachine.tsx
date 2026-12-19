@@ -138,7 +138,7 @@ const AccessibleSlotMachine = () => {
 
     return (
       <article 
-        className={`h-full transition-all duration-200 ${spinning ? 'blur-sm scale-95' : 'blur-0 scale-100'}`}
+        className={`flex h-full flex-col motion-safe:transition-all motion-safe:duration-200 ${spinning ? 'blur-sm scale-95' : 'blur-0 scale-100'}`}
         aria-label={`Article ${reelIndex + 1}: ${item.title}`}
       >
         {/* Source Badge */}
@@ -168,12 +168,12 @@ const AccessibleSlotMachine = () => {
         </div>
 
         {/* Title */}
-        <h4 className="text-sm font-bold mb-2 text-foreground leading-tight line-clamp-2">
+        <h4 className="text-lg font-bold mb-3 text-foreground leading-snug line-clamp-2">
           {item.title}
         </h4>
 
         {/* Description */}
-        <p className="text-xs text-muted-foreground mb-3 leading-relaxed line-clamp-3">
+        <p className="text-sm text-foreground/80 mb-5 leading-relaxed line-clamp-3">
           {item.description}
         </p>
 
@@ -182,7 +182,7 @@ const AccessibleSlotMachine = () => {
           href={item.link}
           target="_blank"
           rel="noopener noreferrer"
-          className="w-full bg-primary text-primary-foreground font-semibold py-2 px-3 text-xs border-2 border-foreground hover:bg-primary/90 transition-colors focus:ring-2 focus:ring-focus-ring focus:ring-offset-2 min-h-[44px] flex items-center justify-center"
+          className="mt-auto w-full bg-primary text-primary-foreground font-bold py-3 px-3 text-sm border-2 border-foreground hover:bg-primary/90 transition-colors focus:ring-2 focus:ring-focus-ring focus:ring-offset-2 min-h-[44px] flex items-center justify-center"
           aria-label={`Read full article: ${item.title} - Opens in new tab`}
         >
           Read Article →
@@ -194,7 +194,7 @@ const AccessibleSlotMachine = () => {
   if (loading) {
     return (
       <section 
-        className="bg-muted/20 border-4 border-foreground p-8"
+        className="bg-muted/20 border-2 border-foreground p-5 sm:border-4 sm:p-8"
         aria-label="Loading slot machine content"
       >
         <div className="text-center">
@@ -215,7 +215,7 @@ const AccessibleSlotMachine = () => {
 
   return (
     <section 
-      className="bg-gradient-to-br from-primary/10 via-accent/5 to-destructive/10 border-4 border-foreground p-8 relative"
+      className="bg-muted/20 border-2 border-foreground p-5 relative sm:border-4 sm:p-8"
       aria-labelledby="slot-machine-title"
     >
       {/* Screen reader announcements */}
@@ -230,13 +230,12 @@ const AccessibleSlotMachine = () => {
       </div>
 
       {/* Slot Machine Header */}
-      <header className="text-center mb-6">
-        <div className="flex items-center justify-center gap-4 mb-4">
-          <div className="w-6 h-6 bg-destructive border-2 border-foreground transform rotate-45" aria-hidden="true"></div>
-          <h2 id="slot-machine-title" className="text-2xl font-bold text-foreground tracking-wide">
+      <header className="mb-6 border-b-2 border-foreground pb-6">
+        <div className="flex items-start gap-3 mb-3">
+          <div className="mt-2 h-3 w-3 shrink-0 bg-accent transform rotate-45" aria-hidden="true"></div>
+          <h2 id="slot-machine-title" className="text-2xl font-black leading-tight tracking-tight text-foreground sm:text-3xl">
             REALLY SIMPLE SLOT MACHINE
           </h2>
-          <div className="w-6 h-6 bg-accent border-2 border-foreground transform -rotate-45" aria-hidden="true"></div>
         </div>
         <p className="text-muted-foreground font-medium">
           Fresh insights from my RSS feeds. {visibleReelCount === 1 ? 'Showing 1 article' : `Showing ${visibleReelCount} articles`}.
@@ -246,18 +245,18 @@ const AccessibleSlotMachine = () => {
       {/* Slot Machine Window */}
       <div className="relative">
         {/* Slot machine frame */}
-        <div className="bg-card border-4 border-foreground relative overflow-hidden">
+        <div className="bg-foreground border-2 border-foreground relative overflow-hidden">
           
           {/* Responsive Reels Grid */}
           <div 
-            className="grid grid-cols-1 lg:grid-cols-3 gap-4 p-4"
+            className="grid grid-cols-1 lg:grid-cols-3 gap-0.5"
             role="region"
             aria-label={`Slot machine reels showing ${visibleReelCount} article${visibleReelCount === 1 ? '' : 's'}`}
           >
             {reels.slice(0, visibleReelCount).map((item, index) => (
               <div 
                 key={index} 
-                className="bg-background border-2 border-foreground p-4 min-h-[350px] flex flex-col"
+                className="bg-card p-5 min-h-[350px] flex flex-col sm:p-6"
                 role="group"
                 aria-label={`Reel ${index + 1}`}
               >
@@ -269,14 +268,14 @@ const AccessibleSlotMachine = () => {
       </div>
 
       {/* Spin Button */}
-      <div className="text-center mt-6">
+      <div className="mt-6">
         <button
           onClick={handleSpin}
           disabled={isSpinning.some(spinning => spinning)}
-          className={`font-bold py-4 px-8 border-4 border-foreground transform transition-all duration-200 min-h-[44px] ${
+          className={`w-full sm:w-auto font-bold py-4 px-6 border-2 sm:border-4 border-foreground shadow-neo-sm transition-colors min-h-[44px] motion-safe:transition-transform ${
             isSpinning.some(spinning => spinning)
-              ? 'bg-muted text-muted-foreground cursor-not-allowed scale-95' 
-              : 'bg-accent text-accent-foreground hover:scale-105 hover:bg-accent/90 focus:ring-2 focus:ring-focus-ring focus:ring-offset-2'
+              ? 'bg-muted text-muted-foreground cursor-not-allowed' 
+              : 'bg-accent text-accent-foreground motion-safe:hover:translate-x-0.5 motion-safe:hover:translate-y-0.5 hover:bg-accent/90 focus:ring-2 focus:ring-focus-ring focus:ring-offset-2'
           }`}
           aria-describedby="spin-button-description"
           type="button"
@@ -288,9 +287,6 @@ const AccessibleSlotMachine = () => {
         </div>
       </div>
 
-      {/* Neo-brutalist decorative elements */}
-      <div className="absolute -top-2 -right-2 w-8 h-8 bg-primary border-2 border-foreground transform rotate-45" aria-hidden="true"></div>
-      <div className="absolute -bottom-2 -left-2 w-6 h-6 bg-destructive border-2 border-foreground transform -rotate-45" aria-hidden="true"></div>
     </section>
   );
 };

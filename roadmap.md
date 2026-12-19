@@ -39,3 +39,8 @@
 # About Me presentation
 - [x] Refine the section hierarchy, skills layout, and biography reading column without changing content.
 - [x] Verify content preservation, expanded story, links, and desktop/mobile layout.
+
+# Thought Leadership presentation
+- [x] Refine section and article layout while preserving all copy and destinations.
+- [x] Align the RSS Slot Machine styling with the shared aesthetic without changing its behavior.
+- [x] Verify links, slot-machine interaction, and desktop/mobile layout.

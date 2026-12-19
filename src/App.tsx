@@ -584,13 +584,13 @@ function HomePage() {
         <HomeOrnament variant={1} />
 
         {/* Writing Section */}
-        <section id="writing" tabIndex={-1} aria-label="Thought leadership" className="py-16 scroll-mt-6 focus:outline-none">
-          <div className="container mx-auto px-4">
-            <div className="text-center mb-16">
-              <h2 className="text-5xl md:text-7xl font-bold mb-6 text-foreground">THOUGHT LEADERSHIP</h2>
-              <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
+        <section id="writing" tabIndex={-1} aria-label="Thought leadership" className="border-y-2 border-foreground bg-background py-16 scroll-mt-6 focus:outline-none sm:py-20">
+          <div className="container mx-auto max-w-6xl px-4">
+            <div className="mb-10 grid gap-6 border-b-2 border-foreground pb-8 md:grid-cols-[1fr_1.2fr] md:gap-12">
+              <h2 className="text-4xl font-black leading-[0.95] tracking-tight text-foreground sm:text-5xl lg:text-6xl">THOUGHT LEADERSHIP<span aria-hidden="true" className="text-accent">.</span></h2>
+              <p className="text-lg leading-relaxed text-foreground/80">
                 I believe that{" "}
-                <Link to="/speaking" className="text-primary-text hover:text-accent underline font-semibold">
+                <Link to="/speaking" className="!inline !min-h-0 !min-w-0 text-primary-text hover:text-accent underline font-semibold">
                   thought leadership is an act of generosity
                 </Link>
                 . Here is a collection of frameworks, playbooks, and other pieces of wisdom that I've shared thanks to
@@ -598,68 +598,62 @@ function HomePage() {
               </p>
             </div>
 
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
-              <article
-                className="border-4 border-foreground bg-card p-6 transform hover:scale-105 transition-transform duration-300 cursor-pointer"
-                onClick={() =>
-                  window.open(
-                    "https://www.cionews.com/post/qualcomm-enterprise-ai-strategy-oversight-brent-summers",
-                    "_blank",
-                  )
-                }
+            <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+              <a
+                href="https://www.cionews.com/post/qualcomm-enterprise-ai-strategy-oversight-brent-summers"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex min-w-0 flex-col items-stretch border-2 border-foreground bg-card p-5 shadow-neo-sm transition-colors hover:bg-primary/10 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-focus-ring focus-visible:ring-offset-4 motion-safe:transition-transform motion-safe:hover:translate-x-0.5 motion-safe:hover:translate-y-0.5 sm:border-4 sm:p-6"
               >
-                <span className="inline-flex bg-primary text-primary-foreground px-3 py-1 text-sm font-semibold mb-4">
+                <span className="inline-flex self-start bg-primary text-primary-foreground px-3 py-1 text-sm font-semibold mb-5">
                   AI Strategy
                 </span>
-                <h3 className="text-xl font-bold mb-3">
+                <h3 className="text-xl font-black leading-snug tracking-tight mb-4">
                   Why Qualcomm's Playbook For AI Starts With Intention—And Ends With A Human
                 </h3>
-                <p className="text-muted-foreground mb-4">
+                <p className="text-foreground/80 leading-relaxed mb-6">
                   From brand voice guardrails to security-first agent design, my approach offers a blueprint for
                   automating AI tasks with intention in marketing organizations.
                 </p>
-                <span className="text-primary-text font-semibold">Read more →</span>
-              </article>
+                <span className="mt-auto flex min-h-11 items-center justify-between gap-3 border-t-2 border-foreground pt-4 text-sm font-bold text-foreground group-hover:text-primary-text">Read more <span aria-hidden="true">↗</span></span>
+              </a>
 
-              <article
-                className="border-4 border-foreground bg-card p-6 transform hover:scale-105 transition-transform duration-300 cursor-pointer"
-                onClick={() =>
-                  window.open(
-                    "https://contentstrategy.substack.com/p/my-favorite-content-strategy-frameworks",
-                    "_blank",
-                  )
-                }
+              <a
+                href="https://contentstrategy.substack.com/p/my-favorite-content-strategy-frameworks"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex min-w-0 flex-col items-stretch border-2 border-foreground bg-card p-5 shadow-neo-sm transition-colors hover:bg-primary/10 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-focus-ring focus-visible:ring-offset-4 motion-safe:transition-transform motion-safe:hover:translate-x-0.5 motion-safe:hover:translate-y-0.5 sm:border-4 sm:p-6"
               >
-                <span className="inline-flex bg-accent text-accent-foreground px-3 py-1 text-sm font-semibold mb-4">
+                <span className="inline-flex self-start bg-accent text-accent-foreground px-3 py-1 text-sm font-semibold mb-5">
                   Content Strategy
                 </span>
-                <h3 className="text-xl font-bold mb-3">My Favorite Content Strategy Frameworks for Website Projects</h3>
-                <p className="text-muted-foreground mb-4">
+                <h3 className="text-xl font-black leading-snug tracking-tight mb-4">My Favorite Content Strategy Frameworks for Website Projects</h3>
+                <p className="text-foreground/80 leading-relaxed mb-6">
                   Clarify goals, make editorial decisions, and set priorities with these simple frameworks.
                 </p>
-                <span className="text-primary-text font-semibold">Read more →</span>
-              </article>
+                <span className="mt-auto flex min-h-11 items-center justify-between gap-3 border-t-2 border-foreground pt-4 text-sm font-bold text-foreground group-hover:text-primary-text">Read more <span aria-hidden="true">↗</span></span>
+              </a>
 
-              <article
-                className="border-4 border-foreground bg-card p-6 transform hover:scale-105 transition-transform duration-300 cursor-pointer"
-                onClick={() =>
-                  window.open("https://blinkux.com/ideas/evidence-driven-design-supports-innovation", "_blank")
-                }
+              <a
+                href="https://blinkux.com/ideas/evidence-driven-design-supports-innovation"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex min-w-0 flex-col items-stretch border-2 border-foreground bg-card p-5 shadow-neo-sm transition-colors hover:bg-primary/10 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-focus-ring focus-visible:ring-offset-4 motion-safe:transition-transform motion-safe:hover:translate-x-0.5 motion-safe:hover:translate-y-0.5 sm:border-4 sm:p-6"
               >
-                <span className="inline-flex bg-secondary text-secondary-foreground px-3 py-1 text-sm font-semibold mb-4">
+                <span className="inline-flex self-start bg-secondary text-secondary-foreground px-3 py-1 text-sm font-semibold mb-5">
                   Innovation
                 </span>
-                <h3 className="text-xl font-bold mb-3">How Evidence-driven Design Supports Innovation</h3>
-                <p className="text-muted-foreground mb-4">
+                <h3 className="text-xl font-black leading-snug tracking-tight mb-4">How Evidence-driven Design Supports Innovation</h3>
+                <p className="text-foreground/80 leading-relaxed mb-6">
                   I led marketing at Blink UX for three years. This is a story that explains the design philosophy used
                   to create product for NASA, Amazon, Microsoft , and other notable clients.
                 </p>
-                <span className="text-primary-text font-semibold">Read more →</span>
-              </article>
+                <span className="mt-auto flex min-h-11 items-center justify-between gap-3 border-t-2 border-foreground pt-4 text-sm font-bold text-foreground group-hover:text-primary-text">Read more <span aria-hidden="true">↗</span></span>
+              </a>
             </div>
 
             {/* Slot Machine Carousel */}
-            <div className="mt-16 max-w-4xl mx-auto">
+            <div className="mt-12">
               {/* Performance-optimized slot machine */}
               <SlotMachine />
             </div>
