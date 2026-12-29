@@ -1,0 +1,137 @@
+{
+  "version": 1,
+  "run_id": "01a2c2d2-0395-71f1-9ab2-5b0559a76af9",
+  "refreshed_at": "2026-12-29T17:23:22.612750198Z",
+  "nudged_at": "2026-12-29T16:45:42.893Z",
+  "title": "Next steps to more press and speaking calls booked",
+  "period": "December 22 to December 29, 2026",
+  "window": {
+    "from": "2026-12-22",
+    "to": "2026-12-29",
+    "visits": 92
+  },
+  "reports": [],
+  "steps": [
+    {
+      "id": "book-call-button-top-of-press-page",
+      "lane": "drop-off",
+      "title": "Put Schedule a Call at the top of Press & Media",
+      "status": "open",
+      "why": "18 of 92 visits opened Press & Media this week and none of the 18 clicked Schedule a Call, book a call or anything else there.",
+      "problem": "Reporters open Press & Media but none book a call",
+      "cause": "The likely cause is that the Schedule a Call button sits at the bottom, below the bio and four talk topics, so visitors leave before they reach it.",
+      "kind": "change",
+      "source": "user-behavior",
+      "target": {
+        "metric": "Press and speaking calls booked each month",
+        "window_days": 30
+      },
+      "cta": "Move the booking button up",
+      "change": "Add a Schedule a Call button in the Press & Media header, so reporters can book without scrolling.",
+      "message": "Add a Schedule a Call button to the top of my Press & Media page, next to the heading. This week 18 visits opened that page and none clicked to book. This is step book-call-button-top-of-press-page in .lovable/north-star/next-steps.json.",
+      "journey_step": "Opened Press & Media",
+      "context": "Visits 2026-12-22 to 2026-12-29: 92 human visits (1 automated left out); 18 opened /media, 17 of them landing there directly; 0 clicks of any kind recorded on /media, while clicks on links and buttons were recorded on / and /archive. The page's booking links are the 'book a call' link in the press callout and the 'Schedule a Call' button in the booking block near the end (src/components/MediaPage.tsx, BOOKING_URL). Keep the neo-brutalist style from the project's memory. Check afterwards: clicks on the new button in element_clicks for /media."
+    },
+    {
+      "id": "home-press-booking-link",
+      "lane": "drop-off",
+      "title": "Show reporters and organizers a way to book from the home page",
+      "status": "open",
+      "why": "47 of 92 visits landed on the home page and 1 of the 47 went on to Press & Media.",
+      "problem": "Home page visitors almost never reach the booking page",
+      "cause": "The likely cause is that Press & Media is one of three equal buttons in the opening and says nothing about booking an interview or a talk.",
+      "kind": "change",
+      "source": "user-behavior",
+      "target": {
+        "metric": "Press and speaking calls booked each month",
+        "window_days": 30
+      },
+      "cta": "Add a booking line on home",
+      "change": "Add a short line for reporters and organizers in the home opening that leads to Press & Media.",
+      "message": "Add a clear line for reporters and event organizers in the opening of my home page, such as an invitation to book me for an interview or talk, linking to Press & Media. This week 1 of 47 visits that landed on the home page went on to Press & Media. This is step home-press-booking-link in .lovable/north-star/next-steps.json.",
+      "journey_step": "Arrived on the site",
+      "context": "Visits 2026-12-22 to 2026-12-29: 47 landed on /, 45 of them viewed only one page, 1 went on to /media. The hero in src/App.tsx (HomePage) has three buttons: Selected Work, Thought Leadership, Press & Media. Keep the neo-brutalist style."
+    },
+    {
+      "id": "send-old-links-to-home",
+      "lane": "polish",
+      "title": "Show a helpful page for old and missing links",
+      "status": "open",
+      "why": "11 of 92 visits landed on old blog links or a contact link that the site no longer has.",
+      "problem": "Visitors from old links land on a blank page",
+      "cause": "The site has no page for addresses it doesn't know, so old blog and contact links show nothing and visitors can't find a way on.",
+      "kind": "change",
+      "source": "code",
+      "cta": "Add a not-found page",
+      "change": "Add a not-found page with links to Press & Media and Schedule a Call, so stray visitors can go on.",
+      "message": "Add a page for addresses my site doesn't have, with links to the home page, Press & Media and Schedule a Call, and send old contact links to Press & Media. This week 11 visits landed on old blog or contact links and saw a blank page. This is step send-old-links-to-home in .lovable/north-star/next-steps.json.",
+      "context": "Visits 2026-12-22 to 2026-12-29: 10 visits landed on old /blog/... paths and 1 on /contact; all 11 viewed only that page. src/App.tsx Routes has no catch-all route, so these render nothing inside the layout. Consider sending /contact to /media."
+    },
+    {
+      "id": "faster-first-paint",
+      "lane": "speed",
+      "title": "Make the home and Press & Media pages show up faster",
+      "status": "open",
+      "why": "27 of 52 first-paint readings on computers were rated poor this week, with three in four under 4.6 seconds.",
+      "problem": "Many visitors wait over four seconds to see anything",
+      "cause": "The likely cause is that the page waits for heavy images and scripts before drawing anything, so some visitors leave before it appears.",
+      "kind": "change",
+      "source": "user-behavior",
+      "target": {
+        "metric": "Press and speaking calls booked each month",
+        "window_days": 30
+      },
+      "cta": "Speed up first paint",
+      "change": "Load only what the first screen needs first, so the home and Press & Media pages appear sooner.",
+      "message": "Make my home and Press & Media pages show something sooner. This week 27 of 52 first-paint readings on computers were rated poor. This is step faster-first-paint in .lovable/north-star/next-steps.json.",
+      "context": "Web vitals 2026-12-22 to 2026-12-29: desktop FCP p75 4578.5 ms, 27 poor of 52 readings; desktop LCP p75 4288 ms, 13 poor of 41 (no single page had enough readings to be rated); mobile FCP p75 3631.75 ms, 3 poor of 8. 64 of 92 visits landed on / or /media. Check afterwards with lovable project analytics web-vitals --device desktop."
+    },
+    {
+      "id": "one-calendar-for-schedule-call",
+      "lane": "polish",
+      "title": "Keep every Schedule a Call and featured story on Press & Media in sync",
+      "status": "open",
+      "problem": "Reporters could reach an old calendar or lose In the Media",
+      "cause": "Schedule a Call in Menu keeps its own copy of the calendar, and a featured story's label lives apart from it, so one edit can break the other.",
+      "kind": "change",
+      "source": "dreaming",
+      "cta": "Keep booking links in sync",
+      "change": "Make both Schedule a Call actions use one calendar, and keep each featured story with its label.",
+      "message": "Make Schedule a Call in Menu and on Press & Media open the same calendar from one place, and keep each featured In the Media story together with its own label, button text and image description. This is step one-calendar-for-schedule-call in .lovable/north-star/next-steps.json.",
+      "context": "Fragile code recorded by Lovable's reviews. NFIG2IDC77NTCL5W, files src/components/CommandPalette.tsx, src/components/MediaPage.tsx, src/data/commandPaletteData.ts; fix: Export the booking URL from the existing command data module and use it in both the menu action and Press & Media. OVF3G4M3PJQM6PLU, files src/App.tsx, src/components/MediaCoverage.tsx; fix: Put each media selection's format, optional action override, and lead image description alongside its selected archive ID. Both calendar links match today; this keeps them matching."
+    },
+    {
+      "id": "answer-reporter-source-requests",
+      "lane": "reach",
+      "title": "Answer reporter requests for expert sources on a journalist query service",
+      "status": "open",
+      "why": "89 of 92 visits this week came with no referring site, and 1 came from a social site.",
+      "problem": "Few reporters find the site on their own",
+      "cause": "Almost every visit arrives by typed link, so reporters looking for an AI adoption expert have no way to come across the Press & Media page.",
+      "kind": "change",
+      "source": "growth",
+      "target": {
+        "metric": "Press and speaking calls booked each month",
+        "window_days": 30
+      },
+      "cta": "Find reporter requests",
+      "change": "Answer reporter source requests on AI at work, linking to Press & Media, so reporters can book you.",
+      "message": "Help me pick a service where reporters post requests for expert sources, and draft answers on AI adoption and the human side of AI that point to my Press & Media page. 89 of 92 visits this week had no referring site. This is step answer-reporter-source-requests in .lovable/north-star/next-steps.json.",
+      "context": "No marketing documents exist yet. Use the marketing skill to choose the service and draft replies from the speaking topics on /media."
+    },
+    {
+      "id": "press-page-share-preview",
+      "lane": "polish",
+      "title": "Give the Press & Media link its own preview when shared",
+      "status": "open",
+      "problem": "A shared Press & Media link can show the wrong title",
+      "cause": "Page titles and link previews come from two separate lists, and one of them leaves out Press & Media, so a shared link can show old or general copy.",
+      "kind": "change",
+      "source": "dreaming",
+      "cta": "Fix shared link previews",
+      "change": "Make titles and shared-link previews use one list, so a Press & Media link shows its own preview.",
+      "message": "Make my page titles and shared-link previews come from the same information, so a Press & Media link sent to a reporter shows its own title and preview. This is step press-page-share-preview in .lovable/north-star/next-steps.json.",
+      "context": "Fragile code recorded by Lovable's reviews. PC3XQBOQDZM3C6XP, files .github/workflows/static.yml, scripts/generate-static-pages.js, src/components/SEO.tsx; fix: Use one route metadata registry for React and the static generator, with the homepage fallback drawn from it too. The generator's list has /archive but not /media. Marked as a large change and the owner's decision: confirm with the user before reworking it."
+    }
+  ]
+}
